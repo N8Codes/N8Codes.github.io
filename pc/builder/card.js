@@ -38,7 +38,7 @@ export function formatValue(cat, f, v) {
     if (v === null || v === undefined) return "—";
     if (f.type === "bool") return v ? "Yes" : "No";
     if (f.type === "multi") {
-        if (!v.length) return "none";
+        if (!v.length) return f.optional ? "—" : "none"; // an optional list left empty: not listed
         if (f.key === "radiators") return `up to ${Math.max(...v.map(Number))} mm`;
         if (f.key === "boards" || f.key === "size") return v.map(x => BOARD_ABBR[x] ?? x).join("/");
         if (v.length > 2) return `${v.length} listed`;

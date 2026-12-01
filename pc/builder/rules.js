@@ -13,7 +13,7 @@ export function fieldError(field, value) {
             return field.options.includes(value) ? "" : `Pick one of: ${field.options.join(", ")}.`;
         case "multi":
             if (!Array.isArray(value) || value.some(v => !field.options.includes(v))) return `Only: ${field.options.join(", ")}.`;
-            return field.key === "radiators" || value.length ? "" : "Tick at least one.";
+            return field.key === "radiators" || field.optional || value.length ? "" : "Tick at least one."; // an optional list left empty means "not listed"
         case "bool":
             return typeof value === "boolean" ? "" : "Yes or no.";
         case "int":
@@ -137,7 +137,9 @@ export function checkBuild(build) {
             out.push(r("ok", `The case has room for the ${cooler.radiatorMm} mm radiator.`, ["cooler", "case"]));
         }
     }
-    if (psu && kase && !kase.psuSizes.includes(psu.size)) {
+    if (psu && kase && !kase.psuSizes.length) {
+        out.push(r("info", "The case's page doesn't name the power supply sizes it takes: check that yours fits.", ["psu", "case"]));
+    } else if (psu && kase && !kase.psuSizes.includes(psu.size)) {
         out.push(r("fail", `This ${psu.size} power supply does not fit the case (it takes ${kase.psuSizes.join(", ")}).`, ["psu", "case"]));
     }
     if (psu && cpu) {

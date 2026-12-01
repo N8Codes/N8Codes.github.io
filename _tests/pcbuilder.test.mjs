@@ -45,7 +45,7 @@ test("part ids are unique and every part has a known category", () => {
 });
 
 test("every real part cites the maker's own https page and the date it was checked", () => {
-    assert.equal(PRODUCTS.length, 67);
+    assert.equal(PRODUCTS.length, 93);
     for (const p of PRODUCTS) {
         assert.equal(p.kind, "product");
         const host = new URL(p.source.url).hostname;
@@ -139,6 +139,12 @@ test("optional values that aren't listed give notes, never refusals", () => {
     assert.ok(has(r, "info", /doesn't give a wattage rating/));
     const g = { ...blankSpecs("gpu"), lengthMm: 300, powerW: 250, psuW: 650 };   // thickness left empty
     assert.ok(has(check({ gpu: { id: "custom", name: "", specs: g } }), "info", /thickness isn't listed/));
+    // A case whose page names no power supply size: a note, never a refusal, for either size.
+    const k = check({ case: { id: "asus-tuf-gaming-gt502" }, psu: { id: "corsair-sf750" } });
+    assert.ok(has(k, "info", /doesn't name the power supply sizes/));
+    assert.ok(!k.some((x) => x.status === "fail" && x.parts.includes("psu") && x.parts.includes("case")));
+    assert.equal(fieldError(FIELDS.case.find((f) => f.key === "psuSizes"), []), "");
+    assert.match(fieldError(FIELDS.case.find((f) => f.key === "boards"), []), /at least one/);
 });
 
 test("missing required parts are to-dos", () => {
