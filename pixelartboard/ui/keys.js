@@ -44,7 +44,8 @@ export const KEYMAP = [
   ["noop", [], "Wheel", "Zoom about the cursor. Shift+wheel pans across. A trackpad pans, and a pinch or Ctrl+wheel zooms", "View"],
   ["new_image", ["Shift+n"], "Shift+N", "New image (choose the size and fill)", "File"],
   ["open", ["Mod+o"], "Mod+O", "Open PNG files (several at once, or drop them on the page)", "File"],
-  ["save", ["Mod+s"], "Mod+S", "Download the image as PNG, under its own name", "File"],
+  ["save", ["Mod+s"], "Mod+S", "Download the image as PNG, under its own name (a new image asks for one first)", "File"],
+  ["save_as", ["Mod+Shift+s"], "Shift+Mod+S", "Download as: choose the image's name, then download it", "File"],
   ["export_log", ["Mod+e"], "Mod+E", "Export the edit log (text, JSON, PIXEL_EDITS)", "File"],
   ["import_log", ["Mod+i"], "Mod+I", "Import an edit log and apply it (one undo step)", "File"],
   ["prev_image", ["[", "PageUp"], "[  /  Page Up", "Previous open image (keeps zoom and scroll)", "File"],
@@ -68,7 +69,7 @@ export const MOUSE_HELP = [
 ];
 
 /** Actions that still work while typing in a box (they never type a character). */
-export const WHILE_TYPING = new Set(["save", "open", "help"]);
+export const WHILE_TYPING = new Set(["save", "save_as", "open", "help"]);
 const SYMBOLS = new Set(["#", "?", "=", "-", "[", "]", "'", "0"]);
 
 function parse(combo) {

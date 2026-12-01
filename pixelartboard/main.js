@@ -13,6 +13,7 @@ import { Panel, TOOLS } from "./ui/panel.js";
 import { View } from "./ui/view.js";
 import { clearPins, loadPins, savePins } from "./ui/pins.js";
 import { Logs } from "./ui/logs.js";
+import { pngName } from "./ui/names.js";
 
 const $ = (id) => document.getElementById(id);
 const mac = /mac|iphone|ipad/i.test(navigator.userAgentData?.platform ?? navigator.platform ?? ""); // "macOS", "MacIntel"
@@ -229,6 +230,7 @@ async function openFiles(files) {
     try {
       const d = decode(new Uint8Array(await f.arrayBuffer()));
       const doc = new Document(new Image(d.width, d.height, d.rgba), f.name, d.sourceFormat);
+      doc.named = true; // it came from a file: Mod+S downloads under that name
       app.docs.push(doc);
       opened++;
     } catch (e) {
@@ -246,9 +248,12 @@ async function openFiles(files) {
   } else if (skipped) app.flash("Only PNG files open here", "warn");
 }
 
+/** Mod+S: download under the image's name. A new image that was never downloaded asks for one first, as the desktop
+ * app's Save does for an image with no file yet. */
 async function download() {
   const doc = app.doc;
   if (!doc) return;
+  if (!doc.named) return saveAsDialog();
   doc.endStroke();
   let bytes;
   try {
@@ -266,8 +271,32 @@ async function download() {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
   doc.markSaved();
+  doc.named = true;
   app.edited(`Downloaded ${doc.name}  ·  ${bytes.length.toLocaleString()} bytes`);
 }
+
+function saveAsDialog() {
+  const doc = app.doc;
+  if (!doc) return;
+  const input = $("saveas-name"), info = $("saveas-info");
+  input.value = doc.name;
+  info.textContent = "The image takes this name. Where it is saved is up to your browser's download settings.";
+  info.className = "info";
+  $("saveas").showModal();
+  input.select();
+}
+const saveAsOk = () => {
+  const doc = app.doc, name = pngName($("saveas-name").value);
+  if (!name) { $("saveas-info").textContent = "Type a name for the image"; $("saveas-info").className = "info warn"; return; }
+  $("saveas").close();
+  doc.name = name;
+  doc.named = true;
+  updateTitle();
+  download();
+};
+$("saveas-ok").addEventListener("click", saveAsOk);
+$("saveas-cancel").addEventListener("click", () => $("saveas").close());
+$("saveas").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); saveAsOk(); } });
 
 function closeDoc() {
   const doc = app.doc;
@@ -280,11 +309,14 @@ function closeDoc() {
 
 function newImageDialog() {
   const dlg = $("new"), info = $("new-info");
+  let name = "untitled.png", k = 2;
+  while (app.docs.some((d) => d.name === name)) name = `untitled-${k++}.png`;
+  $("new-name").value = name;
   [$("new-w").value, $("new-h").value] = app.newSize;
   info.textContent = "1 to 4096 pixels"; info.className = "info";
   showFill();
   dlg.showModal();
-  $("new-w").select();
+  $("new-name").select();
 }
 function showFill() {
   const c = app.newFill, b = $("new-colour");
@@ -304,12 +336,14 @@ const newOk = () => {
   const info = $("new-info"), w = Number($("new-w").value), h = Number($("new-h").value);
   if (!Number.isInteger(w) || !Number.isInteger(h)) { info.textContent = "Whole numbers, please"; info.className = "info warn"; return; }
   if (w < 1 || w > 4096 || h < 1 || h > 4096) { info.textContent = "Each side must be 1 to 4096 pixels"; info.className = "info warn"; return; }
+  const name = pngName($("new-name").value);
+  if (!name) { info.textContent = "Type a name for the image"; info.className = "info warn"; return; }
   app.newSize = [w, h];
   $("new").close();
-  let name = "untitled.png", k = 2;
-  while (app.docs.some((d) => d.name === name)) name = `untitled-${k++}.png`;
-  addDoc(Document.blank(w, h, app.newFill, name));
-  app.flash(`New ${w}×${h} image  ·  ${L("Mod+S")} downloads it`);
+  const doc = Document.blank(w, h, app.newFill, name);
+  doc.named = $("new-name").value.trim() !== "" && !/^untitled(-\d+)?\.png$/i.test(name); // typed a name of their own
+  addDoc(doc);
+  app.flash(`New ${w}×${h} image  ·  ${L("Mod+S")} downloads it${doc.named ? "" : " (it asks for a name first)"}`);
 };
 $("new-ok").addEventListener("click", newOk);
 $("new").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); newOk(); } });
@@ -416,6 +450,7 @@ const ACTIONS = {
   new_image: newImageDialog,
   open: () => $("files").click(),
   save: download,
+  save_as: saveAsDialog,
   close: closeDoc,
   prev_image: () => { if (app.docs.length > 1) show((app.index + app.docs.length - 1) % app.docs.length); },
   next_image: () => { if (app.docs.length > 1) show((app.index + 1) % app.docs.length); },

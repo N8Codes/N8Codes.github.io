@@ -47,6 +47,7 @@
         <button type="button" data-act="open">Open PNGs… <kbd data-keys="Mod+O"></kbd></button>
         <button type="button" data-act="new_image">New image… <kbd data-keys="Shift+N"></kbd></button>
         <button type="button" data-act="save">Download PNG <kbd data-keys="Mod+S"></kbd></button>
+        <button type="button" data-act="save_as">Download as… <kbd data-keys="Shift+Mod+S"></kbd></button>
         <hr>
         <button type="button" data-act="export_log">Export edit log… <kbd data-keys="Mod+E"></kbd></button>
         <button type="button" data-act="import_log">Import edit log… <kbd data-keys="Mod+I"></kbd></button>
@@ -116,6 +117,7 @@
     <dialog id="new" class="pab-dialog small" aria-labelledby="new-title">
         <h2 id="new-title">New image</h2>
         <div class="fields">
+            <label>Name <input id="new-name" type="text" value="untitled.png" spellcheck="false" autocomplete="off"></label>
             <label>Width <input id="new-w" type="number" min="1" max="4096" step="1" value="32" inputmode="numeric"></label>
             <label>Height <input id="new-h" type="number" min="1" max="4096" step="1" value="32" inputmode="numeric"></label>
             <span class="label">Fill</span>
@@ -127,6 +129,13 @@
         </div>
         <p class="info" id="new-info">1 to 4096 pixels</p>
         <div class="buttons"><button type="button" id="new-cancel">Cancel</button><button type="button" id="new-ok" class="on">OK</button></div>
+    </dialog>
+
+    <dialog id="saveas" class="pab-dialog small" aria-labelledby="saveas-title">
+        <h2 id="saveas-title">Download as</h2>
+        <div class="fields"><label>Name <input id="saveas-name" type="text" spellcheck="false" autocomplete="off"></label></div>
+        <p class="info" id="saveas-info">The image takes this name. Where it is saved is up to your browser's download settings.</p>
+        <div class="buttons"><button type="button" id="saveas-cancel">Cancel</button><button type="button" id="saveas-ok" class="on">Download</button></div>
     </dialog>
 
     <dialog id="export" class="pab-dialog log" aria-labelledby="export-title">

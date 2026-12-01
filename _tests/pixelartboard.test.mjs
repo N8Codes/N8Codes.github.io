@@ -275,6 +275,7 @@ fixtureTest("1,500 hostile edit logs and PNG files never throw anything but PngE
 // ---------- the page: rendering, keys, pins (pure parts of pixelartboard/ui/) ----------
 const { composite, outline } = await import("../pixelartboard/ui/render.js");
 const keys = await import("../pixelartboard/ui/keys.js");
+const { pngName } = await import("../pixelartboard/ui/names.js");
 const pins = await import("../pixelartboard/ui/pins.js");
 
 fixtureTest("the canvas and preview composite exactly as the desktop app's renderer", () => {
@@ -307,6 +308,7 @@ test("Help lists every key in the key table, and every key reaches its action", 
     [ev("V", { shiftKey: true }), true, "flip_v"], [ev("v"), true, "tool_select"], [ev("#", { shiftKey: true }), true, "focus_hex"],
     [ev("?", { shiftKey: true }), false, "help"], [ev("ArrowUp", { altKey: true }), true, "move_north"], [ev("[", {}), true, "prev_image"],
     [ev("N", { shiftKey: true }), true, "new_image"], [ev("n"), true, null], [ev("=", { metaKey: true }), true, "zoom_in"],
+    [ev("S", { metaKey: true, shiftKey: true }), true, "save_as"], [ev("S", { ctrlKey: true, shiftKey: true }), false, "save_as"],
   ];
   for (const [e, mac, want] of cases) assert.equal(keys.actionFor(e, mac), want, JSON.stringify([e, mac]));
   // no two actions share a combo
@@ -359,4 +361,17 @@ test("the privacy policy's promises hold in the code: no network, no clipboard r
   assert.ok(loaded.length >= 4);
   for (const url of loaded) assert.doesNotMatch(url, /^(https?:|\/\/|data:)/, url);
   assert.equal(pins.KEY, "n8codes-pixelartboard/pins");
+});
+
+test("image names typed into New image and Download as: safe file names that end in .png", () => {
+  const cases = [
+    ["hero", "hero.png"], ["hero.png", "hero.png"], ["hero.PNG", "hero.PNG"], ["  south_3  ", "south_3.png"],
+    ["walk/north/2.png", "walknorth2.png"], ["a\\b:c*d?e\"f<g>h|i.png", "abcdefghi.png"], ["tab\there", "tabhere.png"],
+    ["..hidden", "hidden.png"], ["hero.gif", "hero.gif.png"], ["é sprite", "é sprite.png"],
+    ["", null], ["   ", null], [".png", null], ["/", null], ["...", null],
+  ];
+  for (const [text, want] of cases) assert.equal(pngName(text), want, JSON.stringify(text));
+  const long = pngName("x".repeat(500));
+  assert.equal(long.length, 120);
+  assert.ok(long.endsWith(".png"));
 });

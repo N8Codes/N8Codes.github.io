@@ -32,8 +32,9 @@ site.
 - **On screen.** Open images exist only in the open page. Closing or reloading
   the page discards them, and the page warns you before you leave with changes you
   haven't downloaded.
-- **Download.** "Download PNG" creates the file in your browser and saves it
-  with your browser's normal download. It is not uploaded anywhere.
+- **Download.** "Download PNG" and "Download as" create the file in your browser
+  and save it with your browser's normal download, under the name you see or the
+  one you type. It is not uploaded anywhere.
 
 ## Edit Logs
 
