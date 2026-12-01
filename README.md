@@ -15,6 +15,7 @@ Everything listed follows the same rules: no ads, no tracking, no accounts.
 | DragonWatch (macOS) | links to its GitHub repo; `privacy-dragonwatch.html` |
 | Noted (notes app) | links to its own site, which also holds its policy |
 | PC builder and the Build a PC guide | `pc-builder.html`, `learn-pc*.html`, `privacy-pcbuilder.html` |
+| PixelArtBoard (sprite editor, browser port of the desktop app) | `pixelartboard.html`, `privacy-pixelartboard.html` |
 | Character sheets | `sheets.html`, `privacy-sheets.html` |
 | Dungeon Lore (archive) | `ttrpg.html` |
 
@@ -28,8 +29,9 @@ Everything listed follows the same rules: no ads, no tracking, no accounts.
 | `privacy-*.md`, `terms-*.md` | Markdown source of each policy or terms page. Keep each pair in sync. |
 | `sheets/` | Character sheet code (ES modules, no libraries). |
 | `pc/` | PC builder code, styles and pixel art. |
-| `_tools/` | Dev scripts, not published. `learn_pages.py` generates the `learn-pc*.html` pages and `pc/builder/content.js`. |
-| `_tests/` | Tests, not published. |
+| `pixelartboard/` | PixelArtBoard code (ES modules, no libraries). GPL v3 or later, `pixelartboard/LICENSE.txt`; the rest of the site is not. |
+| `_tools/` | Dev scripts, not published. `learn_pages.py` generates the `learn-pc*.html` pages and `pc/builder/content.js`; `pab_fixtures.py` writes PixelArtBoard's test fixtures from the desktop app; `art/` draws icons and textures. |
+| `_tests/` | Tests, not published. `_tests/fixtures/` is generated and not committed. |
 | `noted.html`, `noted-about.html` | Staged Noted pages, not linked and not indexed. |
 | `dungeonlore*`, `home.html`, `home.style.css`, `script.js`, `style.css` | The Dungeon Lore app loaded by `ttrpg.html` (GPL v2, `License.GPL2`). |
 | `404.html` | Shown for any address that does not exist. |
@@ -41,15 +43,17 @@ Everything listed follows the same rules: no ads, no tracking, no accounts.
 - A policy states what the code does. Audit the title's manifest,
   dependencies and billing before writing or changing one.
 - The main site has no JavaScript and loads nothing from other sites. The
-  character sheets, the PC builder and Dungeon Lore are the exceptions, and
-  they load nothing third-party either.
+  character sheets, the PC builder, PixelArtBoard and Dungeon Lore are the
+  exceptions, and they load nothing third-party either.
 
 ## Develop
 
 ```sh
-python3 -m http.server 8000          # preview; the sheets and builder need a server
+python3 -m http.server 8000          # preview; the sheets, builder and PixelArtBoard need a server
 node --test '_tests/*.test.mjs'      # Node 22 or newer
 python3 -I _tools/learn_pages.py .   # after editing the guide's content
+# PixelArtBoard's fixtures, from the desktop app (rerun when it changes; without them those tests skip):
+~/Development/PixelArtBoard/.venv/bin/python -I _tools/pab_fixtures.py ~/Development/PixelArtBoard
 ```
 
 ## Deploy

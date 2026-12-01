@@ -8,8 +8,8 @@ The character sheets run entirely in your browser. Your characters stay on
 your device: nothing you type is sent to N8Codes or to anyone else. There is
 no account, no cookies, no analytics and no tracking. The page itself keeps
 nothing unless you turn on "Keep a copy in this browser". When you export a
-character, your browser saves it as a file on your device, like any download;
-it isn't sent anywhere.
+character, your browser saves it as a file on your device, like any download.
+It isn't sent anywhere.
 
 ## Data Collection
 

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelArtBoard: touch up sprite PNGs pixel by pixel | N8Codes</title>
+    <meta name="description" content="Touch up sprite PNGs square by square in your browser, and apply or export edit logs. Untouched pixels stay byte for byte. Free, no ads, no tracking.">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta name="theme-color" content="#1f2023">
+    <link rel="canonical" href="https://n8codes.github.io/pixelartboard.html">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pixelartboard.css?v=20261130b">
+    <script type="module" src="pixelartboard/main.js"></script>
+</head>
+<body class="pab-page">
+<header class="pab-head">
+    <nav class="nav">
+        <a class="brand" href="index.html">N8Codes</a>
+        <div class="links">
+            <a href="index.html#games">Games</a>
+            <a href="index.html#apps">Apps</a>
+            <a href="privacy.html">Privacy</a>
+        </div>
+    </nav>
+</header>
+
+<main class="pab" id="pab">
+    <h1 class="visually-hidden">PixelArtBoard</h1>
+    <noscript><p class="pab-noscript">PixelArtBoard needs JavaScript to run. Nothing is loaded from anywhere else, and your images never leave this browser.</p></noscript>
+
+    <div class="titlebar">
+        <div class="left">
+            <button type="button" popovertarget="file-menu" title="Open, new, download, edit log">File ▾</button>
+            <button type="button" popovertarget="view-menu" title="Grid, background, edit marks, zoom">View ▾</button>
+        </div>
+        <div class="mid">
+            <button type="button" id="prev" title="Previous image  ([)" aria-label="Previous image">◀</button>
+            <button type="button" class="name" id="name" popovertarget="docs-menu" title="Click to jump to any open image">PixelArtBoard</button>
+            <button type="button" id="next" title="Next image  (])" aria-label="Next image">▶</button>
+        </div>
+        <div class="right"><button type="button" id="help-btn" title="Shortcuts  (? or F1)" aria-label="Shortcuts">?</button></div>
+    </div>
+
+    <div id="file-menu" popover class="pab-menu">
+        <button type="button" data-act="open">Open PNGs… <kbd data-keys="Mod+O"></kbd></button>
+        <button type="button" data-act="new_image">New image… <kbd data-keys="Shift+N"></kbd></button>
+        <button type="button" data-act="save">Download PNG <kbd data-keys="Mod+S"></kbd></button>
+        <hr>
+        <button type="button" data-act="export_log">Export edit log… <kbd data-keys="Mod+E"></kbd></button>
+        <button type="button" data-act="import_log">Import edit log… <kbd data-keys="Mod+I"></kbd></button>
+        <hr>
+        <button type="button" data-act="close">Close this image</button>
+    </div>
+    <div id="view-menu" popover class="pab-menu">
+        <button type="button" data-act="toggle_grid"><span class="tick" id="tick-grid">✓</span> Grid <kbd data-keys="Mod+'"></kbd></button>
+        <button type="button" data-act="toggle_bg"><span class="tick" id="tick-bg">✓</span> Checkerboard background <kbd data-keys="K"></kbd></button>
+        <button type="button" data-act="toggle_marks"><span class="tick" id="tick-marks">✓</span> Edit marks <kbd data-keys="M"></kbd></button>
+        <hr>
+        <button type="button" data-act="zoom_in">Zoom in <kbd data-keys="="></kbd></button>
+        <button type="button" data-act="zoom_out">Zoom out <kbd data-keys="−"></kbd></button>
+        <button type="button" data-act="zoom_fit">Fit <kbd data-keys="0"></kbd></button>
+    </div>
+    <div id="docs-menu" popover class="pab-menu"></div>
+
+    <div class="work">
+        <div class="view" id="view">
+            <canvas id="canvas" role="img" aria-label="The image, zoomed. Edit it with the tools in the panel and the shortcuts under ?"></canvas>
+            <div class="bar vbar" id="vbar" hidden><div class="thumb"></div></div>
+            <div class="bar hbar" id="hbar" hidden><div class="thumb"></div></div>
+            <div class="empty" id="empty">
+                <div class="drop">
+                    <b>Drop PNG files here</b>
+                    Pixels are read and written exactly: nothing is resampled or colour-managed.<br>
+                    Your images never leave this browser.
+                    <div class="row"><button type="button" class="on" data-act="open">Open PNGs…</button><button type="button" data-act="new_image">New image…</button></div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="side" id="side" aria-label="Tools and colours">
+            <div class="tools" id="tools"></div>
+            <div class="colourrow">
+                <div class="well">
+                    <button type="button" class="cur" id="well-cur" title="Current colour (click: colour picker)" aria-label="Current colour: pick a colour"></button>
+                    <button type="button" class="prev" id="well-prev" title="Previous colour: click or X to swap" aria-label="Swap with the previous colour"></button>
+                    <input type="color" id="picker" tabindex="-1" aria-hidden="true">
+                </div>
+                <input class="hex" id="hex" spellcheck="false" autocomplete="off" aria-label="Current colour, hex" title="Type a hex colour, Enter: make it current and fill the selection">
+                <span class="sp"></span>
+                <button type="button" id="undo" title="Undo" aria-label="Undo">↶</button>
+                <button type="button" id="redo" title="Redo" aria-label="Redo">↷</button>
+            </div>
+            <hr class="sep">
+            <div class="head"><span>PREVIEW</span><button type="button" class="link" id="scale" title="Preview scale: click to change">4x</button></div>
+            <div class="preview" id="preview"><canvas id="p-big"></canvas><div class="one"><canvas id="p-one"></canvas><span>1x</span></div></div>
+            <div class="head"><span>IMAGE COLOURS</span></div>
+            <div class="swatches" id="image-colours"></div>
+            <div class="head"><span>PINNED</span><button type="button" class="link" id="clear-pins" title="Forget every pinned colour (they are kept in this browser)">Clear</button></div>
+            <div class="swatches" id="pinned"></div>
+        </aside>
+    </div>
+
+    <div class="status">
+        <span class="pos"><span id="pos-xy"></span><span class="chip" id="pos-chip" hidden></span><span id="pos-hex"></span></span>
+        <span class="msg" id="msg" role="status"></span>
+        <span class="counts" id="counts"></span>
+    </div>
+
+    <dialog id="help" class="pab-dialog" aria-labelledby="help-title">
+        <div class="dhead"><h2 id="help-title">Shortcuts</h2><form method="dialog"><button aria-label="Close">✕</button></form></div>
+        <table id="help-table"></table>
+    </dialog>
+
+    <dialog id="new" class="pab-dialog small" aria-labelledby="new-title">
+        <h2 id="new-title">New image</h2>
+        <div class="fields">
+            <label>Width <input id="new-w" type="number" min="1" max="4096" step="1" value="32" inputmode="numeric"></label>
+            <label>Height <input id="new-h" type="number" min="1" max="4096" step="1" value="32" inputmode="numeric"></label>
+            <span class="label">Fill</span>
+            <div class="fillrow">
+                <button type="button" id="new-clear" class="on">Transparent</button>
+                <button type="button" id="new-colour">Colour…</button>
+                <input type="color" id="new-picker" value="#ffffff" tabindex="-1" aria-hidden="true">
+            </div>
+        </div>
+        <p class="info" id="new-info">1 to 4096 pixels</p>
+        <div class="buttons"><button type="button" id="new-cancel">Cancel</button><button type="button" id="new-ok" class="on">OK</button></div>
+    </dialog>
+
+    <dialog id="export" class="pab-dialog log" aria-labelledby="export-title">
+        <div class="dhead"><h2 id="export-title">Export edit log</h2><button type="button" id="export-close" aria-label="Close">✕</button></div>
+        <div class="logbar"><div class="formats" id="log-formats" role="group" aria-label="Format"></div><span class="sp"></span><button type="button" id="log-copy">Copy</button><button type="button" id="log-download">Download</button></div>
+        <textarea id="export-text" readonly spellcheck="false" aria-label="The edit log"></textarea>
+        <p class="info" id="export-info" role="status"></p>
+    </dialog>
+
+    <dialog id="import" class="pab-dialog log" aria-labelledby="import-title">
+        <div class="dhead"><h2 id="import-title">Import edit log</h2></div>
+        <textarea id="import-text" spellcheck="false" autocomplete="off" aria-label="Edit log to apply" aria-describedby="import-info" placeholder="35, 49 to #000000&#10;59, 58 remove&#10;33, 45 move east one"></textarea>
+        <p class="info" id="import-info" role="status"></p>
+        <ul class="bad" id="import-bad" hidden aria-label="Lines that will not be applied"></ul>
+        <div class="buttons"><button type="button" id="import-load">Load file…</button><span class="sp"></span><button type="button" id="import-cancel">Cancel</button><button type="button" id="import-apply" class="on">Apply</button></div>
+        <input type="file" id="import-file" accept=".txt,.json,.py,text/plain,application/json" hidden>
+    </dialog>
+
+    <input type="file" id="files" accept="image/png,.png" multiple hidden>
+</main>
+
+<footer class="site-foot pab-foot">
+    <div class="container wide foot-base">© 2026 N. W. Heard. All rights reserved, except the PixelArtBoard code (<code>pixelartboard/</code>), which is free software under the <a href="pixelartboard/LICENSE.txt">GNU GPL v3 or later</a>, with no warranty. Source and desktop app: <a href="https://github.com/N8Codes/PixelArtBoard">github.com/N8Codes/PixelArtBoard</a>. <a href="privacy-pixelartboard.html">Privacy</a>: your images never leave this browser. Pinned colours are kept in it.</div>
+</footer>
+</body>
+</html>

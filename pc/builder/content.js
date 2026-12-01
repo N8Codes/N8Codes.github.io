@@ -24,7 +24,7 @@ export const CONTENT = {
    },
    "Cores and threads": {
     "gist": "More cores do more jobs at once.",
-    "text": "Cores are separate workers. A thread is a stream of work a core keeps going; some cores handle two at once. More cores help most with work that splits up.",
+    "text": "Cores are separate workers. A thread is a stream of work a core keeps going, and some cores handle two at once. More cores help most with work that splits up.",
     "examples": "8 cores, 16 threads"
    },
    "Clock speed": {
@@ -38,7 +38,7 @@ export const CONTENT = {
     "examples": "65 W, 120 W"
    },
    "Cache": {
-    "gist": "Fast memory on the chip; more helps some games.",
+    "gist": "Fast memory on the chip. More helps some games.",
     "text": "A small store of very fast memory on the chip itself. A bigger cache means fewer trips out to the RAM, which helps some games noticeably.",
     "examples": "32 MB"
    },
@@ -92,7 +92,7 @@ export const CONTENT = {
   "name": "Motherboard",
   "badge": "Motherboard",
   "page": "learn-pc-motherboard.html",
-  "blurb": "Main circuit board: routes power and data between every component; its chipset and firmware run the platform.",
+  "blurb": "Main circuit board: routes power and data between every component. Its chipset and firmware run the platform.",
   "lede": "The motherboard is the board everything plugs into. It carries power and data between the parts, and its firmware starts the computer.",
   "what": [
    {
@@ -127,7 +127,7 @@ export const CONTENT = {
    },
    "M.2 slots and SATA ports": {
     "gist": "How many drives you can connect.",
-    "text": "Where drives connect. M.2 drives plug straight into the board; SATA drives use a cable.",
+    "text": "Where drives connect. M.2 drives plug straight into the board. SATA drives use a cable.",
     "examples": "3 × M.2, 4 × SATA"
    },
    "Expansion slots": {
@@ -210,7 +210,7 @@ export const CONTENT = {
    },
    "Speed and latency": {
     "gist": "Higher speed and lower CL are faster.",
-    "text": "How fast data moves, and how long each request waits. The rated speed usually needs the kit's memory profile turned on in the BIOS; without it, the memory runs at a slower default.",
+    "text": "How fast data moves, and how long each request waits. The rated speed usually needs the kit's memory profile turned on in the BIOS. Without it, the memory runs at a slower default.",
     "examples": "6000 MT/s, CL30"
    },
    "Height": {
@@ -273,7 +273,7 @@ export const CONTENT = {
   "specs": {
    "Interface": {
     "gist": "NVMe is the fast one.",
-    "text": "How the drive talks to the board. NVMe uses fast PCIe lanes; SATA is an older, slower link.",
+    "text": "How the drive talks to the board. NVMe uses fast PCIe lanes. SATA is an older, slower link.",
     "examples": "NVMe or SATA"
    },
    "Capacity": {
@@ -288,7 +288,7 @@ export const CONTENT = {
    },
    "Size code": {
     "gist": "The drive's size: 2280 is the usual one.",
-    "text": "For M.2 drives: 22 mm wide, 80 mm long. Most boards take 2280; some slots also take shorter or longer drives.",
+    "text": "For M.2 drives: 22 mm wide, 80 mm long. Most boards take 2280, and some slots also take shorter or longer drives.",
     "examples": "2280"
    },
    "Endurance": {
@@ -460,7 +460,7 @@ export const CONTENT = {
    ],
    [
     "Motherboard",
-    "A bracket around the socket holds it down. Its fan plugs into the CPU_FAN header; a liquid cooler's pump uses AIO_PUMP or CPU_FAN."
+    "A bracket around the socket holds it down. Its fan plugs into the CPU_FAN header. A liquid cooler's pump uses AIO_PUMP or CPU_FAN."
    ],
    [
     "Case",
@@ -469,7 +469,7 @@ export const CONTENT = {
   ],
   "check": [
    "The cooler lists your processor's socket.",
-   "An air cooler is shorter than the case's limit; a radiator has a place to go in the case.",
+   "An air cooler is shorter than the case's limit. A liquid cooler's radiator has a place to go in the case.",
    "A large air cooler can overhang tall memory: check its memory clearance.",
    "Peel the protective film off the cooler's base before fitting it."
   ],
@@ -509,7 +509,7 @@ export const CONTENT = {
    },
    "Form factor": {
     "gist": "Its size: ATX for most cases, SFX for small ones.",
-    "text": "Its size. Most cases take ATX; small cases often need the smaller SFX.",
+    "text": "Its size. Most cases take ATX. Small cases often need the smaller SFX.",
     "examples": "ATX or SFX"
    },
    "Modular cables": {
@@ -614,7 +614,7 @@ export const CONTENT = {
    ],
    [
     "Everything else",
-    "The graphics card screws to the back slots; drives and the power supply have their own mounts."
+    "The graphics card screws to the back slots. Drives and the power supply have their own mounts."
    ]
   ],
   "check": [
@@ -639,7 +639,7 @@ export const CONTENT = {
   "what": [
    {
     "kind": "p",
-    "text": "Every part turns power into heat. The processor's and graphics card's own coolers move that heat into the air inside the case; the case fans then swap that warm air for cool air from the room. Without them, the inside slowly heats up and the parts slow themselves down to stay safe."
+    "text": "Every part turns power into heat. The processor's and graphics card's own coolers move that heat into the air inside the case. The case fans then swap that warm air for cool air from the room. Without them, the inside slowly heats up and the parts slow themselves down to stay safe."
    },
    {
     "kind": "p",
@@ -669,7 +669,7 @@ export const CONTENT = {
    },
    "Connector": {
     "gist": "4-pin lets the board control speed precisely.",
-    "text": "A 4-pin (PWM) fan lets the board set its speed precisely; a 3-pin fan is slowed down by lowering its voltage. Both plug into the board's fan headers.",
+    "text": "A 4-pin (PWM) fan lets the board set its speed precisely. A 3-pin fan is slowed down by lowering its voltage. Both plug into the board's fan headers.",
     "examples": "4-pin PWM or 3-pin"
    },
    "Noise": {

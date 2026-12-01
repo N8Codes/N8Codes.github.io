@@ -29,7 +29,7 @@ site.
 ## Your Build
 
 - **On screen.** Your build exists only in the open page. Closing or reloading
-  the page discards it unless you saved it; the page warns you before you leave
+  the page discards it unless you saved it, and the page warns you before you leave
   with changes you haven't saved.
 - **Your own parts.** Numbers you type for "My own part" stay in the page, and
   in your saved file if you save one.
@@ -44,7 +44,7 @@ site.
 
 A real part's card links to its maker's own product page, and the builder can
 open a guide page in a new tab. Following a link takes you to that site, under
-its own privacy policy; nothing about your build is sent with it.
+its own privacy policy. Nothing about your build is sent with it.
 
 ## Contact
 

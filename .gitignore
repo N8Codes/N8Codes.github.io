@@ -6,3 +6,6 @@ srd/
 
 # Approved design mockups (local reference, never published)
 mockups/
+
+# PixelArtBoard golden fixtures: rebuilt from the desktop app by _tools/pab_fixtures.py (not committed)
+_tests/fixtures/

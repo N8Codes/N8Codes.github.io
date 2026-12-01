@@ -131,7 +131,7 @@ GIST = {
     "Cores and threads": "More cores do more jobs at once.",
     "Clock speed": "Higher is faster, within one generation.",
     "Power": "Sets how strong the cooler and power supply must be.",
-    "Cache": "Fast memory on the chip; more helps some games.",
+    "Cache": "Fast memory on the chip. More helps some games.",
     "Memory support": "Which kind of RAM it can use.",
     "Built-in graphics": "Can it show a picture without a graphics card?",
     "Chipset": "Sets how many extra ports and features you get.",
@@ -228,7 +228,7 @@ CONTENT["cpu"] = dict(
     <p>Many processors also have a small graphics unit built in. It is enough for a desktop and video, but not for demanding games. A processor without one needs a graphics card to show any picture at all.</p>''',
     specs=[
         ("Socket", "e.g. AM5, LGA 1851", "The shape and contact layout of the processor's underside. It must match the motherboard's socket exactly. This is the first thing to check, and the most common mistake."),
-        ("Cores and threads", "e.g. 8 cores, 16 threads", "Cores are separate workers. A thread is a stream of work a core keeps going; some cores handle two at once. More cores help most with work that splits up."),
+        ("Cores and threads", "e.g. 8 cores, 16 threads", "Cores are separate workers. A thread is a stream of work a core keeps going, and some cores handle two at once. More cores help most with work that splits up."),
         ("Clock speed", "e.g. 4.2 GHz base, up to 5.4 GHz boost", "How many steps a core takes per second, in billions. Boost is the top speed for short bursts while the processor is cool enough. Only compare clock speeds within the same generation: newer designs do more per step."),
         ("Power", "e.g. 65 W, 120 W", "Roughly how much heat the processor gives off under load, in watts. Makers call it TDP or base power, and most list a higher maximum too, which many processors hold for as long as the load lasts. Size the cooler and power supply for the higher figure. The cooler has to remove it and the power supply has to provide it."),
         ("Cache", "e.g. 32 MB", "A small store of very fast memory on the chip itself. A bigger cache means fewer trips out to the RAM, which helps some games noticeably."),
@@ -263,7 +263,7 @@ CONTENT["board"] = dict(
         ("Chipset", "e.g. a B- or Z-series chipset", "Decides how many extra slots and ports the board has, and features such as overclocking. Each processor maker names its own chipset families."),
         ("Form factor", "ATX, Micro-ATX, Mini-ITX", "The board's size and screw-hole layout. ATX is 305 × 244 mm, Micro-ATX up to 244 × 244 mm, Mini-ITX 170 × 170 mm. The case must list it."),
         ("Memory", "e.g. 4 slots, DDR5", "How many memory sticks fit and which generation. Mini-ITX boards usually have two slots."),
-        ("M.2 slots and SATA ports", "e.g. 3 × M.2, 4 × SATA", "Where drives connect. M.2 drives plug straight into the board; SATA drives use a cable."),
+        ("M.2 slots and SATA ports", "e.g. 3 × M.2, 4 × SATA", "Where drives connect. M.2 drives plug straight into the board. SATA drives use a cable."),
         ("Expansion slots", "e.g. 1 × PCIe 5.0 x16", "Long slots for a graphics card and other add-in cards. The top long slot is usually the one wired to the processor."),
         ("Back panel", "USB, network, Wi-Fi, video out", "The board's video outputs only work with a processor that has built-in graphics."),
     ],
@@ -294,7 +294,7 @@ CONTENT["ram"] = dict(
         ("Type", "DDR4 or DDR5", "The memory generation. The two have their notch in different places, so a stick physically fits only its own kind of slot. The motherboard decides which one you need."),
         ("Capacity", "e.g. 32 GB (2 × 16 GB)", "How much the kit holds in total, and how it's split across sticks."),
         ("Kit size", "e.g. 2 sticks", "Memory works fastest in pairs (dual channel). Buy the sticks as one kit, so they're matched, and put them in the slots the board's manual names, often the second and fourth. Four DDR5 sticks usually run slower than two."),
-        ("Speed and latency", "e.g. 6000 MT/s, CL30", "How fast data moves, and how long each request waits. The rated speed usually needs the kit's memory profile turned on in the BIOS; without it, the memory runs at a slower default."),
+        ("Speed and latency", "e.g. 6000 MT/s, CL30", "How fast data moves, and how long each request waits. The rated speed usually needs the kit's memory profile turned on in the BIOS. Without it, the memory runs at a slower default."),
         ("Height", "e.g. 35 mm", "Tall heat spreaders can get in the way of a large air cooler that overhangs the memory slots."),
     ],
     connects=[
@@ -323,10 +323,10 @@ CONTENT["storage"] = dict(
         <li><strong>Hard drive</strong>: a 3.5-inch box with spinning disks inside. The most space for the money, but slower, a little noisy, and sensitive to knocks.</li>
     </ul>''',
     specs=[
-        ("Interface", "NVMe or SATA", "How the drive talks to the board. NVMe uses fast PCIe lanes; SATA is an older, slower link."),
+        ("Interface", "NVMe or SATA", "How the drive talks to the board. NVMe uses fast PCIe lanes. SATA is an older, slower link."),
         ("Capacity", "e.g. 2 TB", "Makers count 1 TB as 1000 GB, while computers count in powers of two, so a 2 TB drive shows up as about 1.8 TB."),
         ("PCIe generation", "e.g. Gen 4, Gen 5", "The speed of the link an NVMe drive uses. A newer drive works in an older slot, at the slot's speed."),
-        ("Size code", "e.g. 2280", "For M.2 drives: 22 mm wide, 80 mm long. Most boards take 2280; some slots also take shorter or longer drives."),
+        ("Size code", "e.g. 2280", "For M.2 drives: 22 mm wide, 80 mm long. Most boards take 2280, and some slots also take shorter or longer drives."),
         ("Endurance", "e.g. 1,200 TBW", "How much data the maker expects can be written before the drive wears out. Normal use takes years to get near it."),
     ],
     connects=[
@@ -392,12 +392,12 @@ CONTENT["cooler"] = dict(
     ],
     connects=[
         ("Processor", "The base presses on the processor, with thermal paste between."),
-        ("Motherboard", "A bracket around the socket holds it down. Its fan plugs into the CPU_FAN header; a liquid cooler's pump uses AIO_PUMP or CPU_FAN."),
+        ("Motherboard", "A bracket around the socket holds it down. Its fan plugs into the CPU_FAN header. A liquid cooler's pump uses AIO_PUMP or CPU_FAN."),
         ("Case", "A liquid cooler's radiator screws to the case at the front, top or side."),
     ],
     check=[
         "The cooler lists your processor's socket.",
-        "An air cooler is shorter than the case's limit; a radiator has a place to go in the case.",
+        "An air cooler is shorter than the case's limit. A liquid cooler's radiator has a place to go in the case.",
         "A large air cooler can overhang tall memory: check its memory clearance.",
         "Peel the protective film off the cooler's base before fitting it.",
     ],
@@ -414,7 +414,7 @@ CONTENT["psu"] = dict(
     specs=[
         ("Wattage", "e.g. 750 W", "How much power it can deliver continuously. Leave headroom above what the parts draw at full load: the graphics card maker's recommendation is a good guide."),
         ("Efficiency rating", "e.g. Gold, Platinum", "How little power is lost as heat while converting. Higher tiers waste less, run cooler and are often quieter."),
-        ("Form factor", "ATX or SFX", "Its size. Most cases take ATX; small cases often need the smaller SFX."),
+        ("Form factor", "ATX or SFX", "Its size. Most cases take ATX. Small cases often need the smaller SFX."),
         ("Modular cables", "fully, semi, or none", "Whether the cables unplug from the power supply, so you only fit the ones you need."),
         ("Connectors", "24-pin, 8-pin, 12V-2x6, SATA", "Which plugs it has, and how many. Check there are enough for the graphics card and the drives. Supplies built to ATX 3.0 or 3.1 are made for graphics cards' short power spikes and usually have a 12V-2x6 cable (12VHPWR on older ones)."),
     ],
@@ -451,7 +451,7 @@ CONTENT["case"] = dict(
     connects=[
         ("Motherboard", "Screws onto raised standoffs that match the board's holes. Front-panel cables plug into the board's labelled pins."),
         ("Case fans", "Screw or clip into its fan mounts at the front, top, rear or bottom."),
-        ("Everything else", "The graphics card screws to the back slots; drives and the power supply have their own mounts."),
+        ("Everything else", "The graphics card screws to the back slots. Drives and the power supply have their own mounts."),
     ],
     check=[
         "It takes your motherboard size and power supply size.",
@@ -467,14 +467,14 @@ CONTENT["fans"] = dict(
     title="Case fans", desc="What case fans do, what their specs mean, and how to set them up for airflow.",
     lede="Case fans move air through the computer: cool air in, warm air out, past the parts that make the most heat.",
     what='''    <h2>What they do</h2>
-    <p>Every part turns power into heat. The processor's and graphics card's own coolers move that heat into the air inside the case; the case fans then swap that warm air for cool air from the room. Without them, the inside slowly heats up and the parts slow themselves down to stay safe.</p>
+    <p>Every part turns power into heat. The processor's and graphics card's own coolers move that heat into the air inside the case. The case fans then swap that warm air for cool air from the room. Without them, the inside slowly heats up and the parts slow themselves down to stay safe.</p>
     <p>The motherboard sets each fan's speed from the temperatures it reads, so fans stay quiet when the computer is idle and speed up under load.</p>''',
     specs=[
         ("Size", "e.g. 120 mm, 140 mm", "The width of the fan's square frame. A bigger fan moves the same air at a lower speed, so it's quieter. The case lists which sizes fit where."),
         ("Airflow", "e.g. 60 CFM", "How much air it moves, in cubic feet per minute, with nothing in its way. Higher moves more."),
         ("Static pressure", "e.g. 2.0 mm H2O", "How hard it can push air through something dense, like a radiator or a dust filter. Fans on a radiator need more of it."),
         ("Speed", "e.g. 400–1600 RPM", "How fast it spins, in revolutions per minute. The motherboard raises and lowers it with temperature."),
-        ("Connector", "4-pin PWM or 3-pin", "A 4-pin (PWM) fan lets the board set its speed precisely; a 3-pin fan is slowed down by lowering its voltage. Both plug into the board's fan headers."),
+        ("Connector", "4-pin PWM or 3-pin", "A 4-pin (PWM) fan lets the board set its speed precisely. A 3-pin fan is slowed down by lowering its voltage. Both plug into the board's fan headers."),
         ("Noise", "e.g. 25 dBA", "How loud it is at full speed. About 10 dBA more sounds roughly twice as loud."),
     ],
     connects=[
@@ -593,7 +593,7 @@ def detail(key):
 # bubbles, the page text and "How it connects".
 CONTENT_BLURB = {
     "cpu": "Executes program instructions: the arithmetic, logic and control at the core of the system.",
-    "board": "Main circuit board: routes power and data between every component; its chipset and firmware run the platform.",
+    "board": "Main circuit board: routes power and data between every component. Its chipset and firmware run the platform.",
     "ram": "Volatile working memory: holds running programs and their data for the CPU at high speed.",
     "storage": "Non-volatile storage for the operating system, programs and files.",
     "gpu": "Massively parallel processor: renders frames and accelerates video and compute work.",
@@ -690,7 +690,7 @@ def connections():
     <h2>Air</h2>
     <p>Cool air comes in at the front (and often the bottom), passes over the graphics card and the processor's cooler, and leaves at the back and top, where warm air naturally rises.</p>
     <ol class="flow" aria-label="Air path"><li>Front intake fans</li><li>Graphics card and CPU cooler</li><li>Rear and top exhaust</li></ol>
-    <p>A liquid cooler's radiator is part of this path: mounted at the top, it exhausts the processor's heat straight out; at the front, it takes in cool outside air but warms the air for everything behind it.</p>
+    <p>A liquid cooler's radiator is part of this path: mounted at the top, it exhausts the processor's heat straight out. At the front, it takes in cool outside air but warms the air for everything behind it.</p>
 
     <h2>Starting up</h2>
     <ol class="flow" aria-label="Start-up"><li>Power button</li><li>Board wakes the power supply</li><li>Firmware checks the parts</li><li>Finds the boot drive</li><li>Operating system starts</li></ol>
