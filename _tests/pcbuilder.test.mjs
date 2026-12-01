@@ -45,7 +45,7 @@ test("part ids are unique and every part has a known category", () => {
 });
 
 test("every real part cites the maker's own https page and the date it was checked", () => {
-    assert.equal(PRODUCTS.length, 18);
+    assert.equal(PRODUCTS.length, 67);
     for (const p of PRODUCTS) {
         assert.equal(p.kind, "product");
         const host = new URL(p.source.url).hostname;
