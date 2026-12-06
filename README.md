@@ -33,7 +33,7 @@ Everything listed follows the same rules: no ads, no tracking, no accounts.
 | `_tools/` | Dev scripts, not published. `learn_pages.py` generates the `learn-pc*.html` pages and `pc/builder/content.js`; `pab_fixtures.py` writes PixelArtBoard's test fixtures from the desktop app; `art/` draws icons and textures. |
 | `_tests/` | Tests, not published. `_tests/fixtures/` is generated and not committed. |
 | `noted.html`, `noted-about.html` | Staged Noted pages, not linked and not indexed. |
-| `dungeonlore*`, `home.html`, `home.style.css`, `script.js`, `style.css` | The Dungeon Lore app loaded by `ttrpg.html` (GPL v2, `License.GPL2`). |
+| `dungeonlore*`, `home.html`, `home.style.css`, `script.js`, `style.css` | The Dungeon Lore app loaded by `ttrpg.html` (GPL v2, `License.GPL2`; Copyright (C) 2019-2026 N. W. Heard). |
 | `404.html` | Shown for any address that does not exist. |
 
 ## Rules
