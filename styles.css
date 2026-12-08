@@ -289,6 +289,51 @@ h2 {
     margin: 26px auto 0;
 }
 
+/* ---- Spotlight: a screenshot left, its text right (detail pages) ---- */
+.spotlight {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 30px;
+    align-items: center;
+}
+.spotlight .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+.spotlight .kicker {
+    margin: 0 0 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+.spotlight p, .spotlight ul { color: var(--text-soft); }
+.spotlight ul { padding-left: 20px; margin: 0 0 22px; }
+.spotlight li { margin: 6px 0; }
+@media (max-width: 640px) {
+    .spotlight { grid-template-columns: 1fr; }
+    .spotlight .shot { max-width: 360px; margin: 0 auto; }
+}
+
+/* ---- Pixel-art sheet example, shown at a whole-number scale ---- */
+.sheet-example { margin: 0 auto 28px; text-align: center; }
+.sheet-example img {
+    width: 100%;
+    max-width: 512px;
+    height: auto;
+    image-rendering: pixelated;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: repeating-conic-gradient(var(--bg-soft) 0% 25%, var(--bg-card) 0% 50%) 0 0 / 16px 16px;
+}
+.features.pairs { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.sheet-example figcaption { color: var(--text-soft); font-size: 0.88rem; margin-top: 8px; }
+
 /* ---- Prose (privacy / long-form) ---- */
 .prose h2 { margin-top: 34px; }
 .prose p { color: var(--text); }
