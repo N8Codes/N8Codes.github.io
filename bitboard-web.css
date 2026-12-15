@@ -1,0 +1,248 @@
+/* Bit Board on the web (bitboard-web.html). The board always uses the app's dark neon look (NeonCyan #7FE9FF); the
+   site header and footer keep the site's own light and dark theme. While a board is open it fills the window under
+   the header, its controls float over it, and the tray docks at one side (under it on a phone). */
+
+.bb-page .bb-head .nav { padding: 8px 17px; gap: 12px; }
+.bb-page .bb-head .nav .brand { font-size: 1rem; }
+.bb-page .bb-head .nav .links a { font-size: .875rem; margin-left: 18px; }
+.bb-page .bb-head .nav .links a:first-child { margin-left: 0; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.bb, .bb-dialog, .bb-menu {
+    --bg: #0b0d12; --panel: #141821; --panel2: #1b2130; --glass: #0b0d12d9; --fg: #e6edf5; --muted: #93a0b2;
+    --line: #2a3346; --neon: #7fe9ff; --neon-dim: #7fe9ff40; --warn: #ffb454; --danger: #ff6b6b; --select: #ffc107;
+    color: var(--fg); font: 14px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.bb { background: var(--bg); display: flex; flex-direction: column; }
+/* Every hidden part stays hidden, whatever display its class sets. */
+.bb [hidden], .bb-dialog [hidden] { display: none !important; }
+
+/* While a board is open: the header, then the board to the bottom of the window. No footer, no page scroll. */
+body.bb-playing { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+body.bb-playing .bb { flex: 1 1 auto; min-height: 0; }
+body.bb-playing .bb-foot { display: none; }
+
+/* ---- Controls ---- */
+.bb button, .bb-dialog button, .bb-menu button, .bb select, .bb-dialog select, .bb-dialog input, .bb-dialog textarea, .bb input {
+    font: inherit; color: var(--fg); background: var(--panel2); border: 1px solid var(--line); border-radius: 8px;
+    padding: 6px 12px; min-height: 36px; }
+.bb button, .bb-dialog button, .bb-menu button { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.bb button:hover:not(:disabled), .bb-dialog button:hover:not(:disabled) { border-color: var(--neon); }
+.bb button.primary, .bb-dialog button.primary { background: var(--neon); color: #001820; border-color: var(--neon); font-weight: 600; }
+.bb button.danger, .bb-dialog button.danger { color: var(--danger); }
+.bb button.on, .bb-dialog button.on { background: var(--neon-dim); border-color: var(--neon); color: var(--neon); }
+.bb button:disabled, .bb-dialog button:disabled { opacity: .35; cursor: default; }
+.bb :focus-visible, .bb-dialog :focus-visible, .bb-menu :focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
+.bb-icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bb-icon .bb-icon-dot { fill: currentColor; stroke: none; }
+.bb .bb-icon-btn { width: 40px; height: 40px; min-height: 0; padding: 0; border-color: transparent; background: none; color: var(--neon); }
+.bb .bb-icon-btn:hover:not(:disabled) { background: var(--neon-dim); border-color: transparent; }
+.bb-noscript { margin: 0; padding: 12px 16px; background: var(--panel); color: var(--warn); }
+.bb-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bb-grow { flex: 1 1 auto; min-width: 0; }
+.bb-hint, .bb-field small { color: var(--muted); font-size: 12.5px; margin: 0; }
+.bb-error { color: var(--danger); margin: 0; }
+.bb-error:empty, .bb-hint:empty { display: none; }
+
+/* ---- The board list ---- */
+.bb-list { width: 100%; max-width: 860px; margin: 0 auto; padding: 20px 16px 32px; box-sizing: border-box; }
+.bb-list h1 { margin: 0 0 4px; font-size: 28px; color: var(--neon); letter-spacing: .02em; text-shadow: 0 0 12px #7fe9ff66; }
+.bb-tagline { margin: 0 0 14px; color: var(--muted); }
+.bb-empty { color: var(--muted); padding: 24px 0; }
+/* Each board one quiet row: a 2D/3D badge, its name and details, and a ⋮ for the rest. */
+.bb-boards { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 6px; }
+.bb-board-item { display: flex; gap: 4px; align-items: center; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 4px; }
+.bb-board-item:hover { border-color: var(--neon-dim); }
+.bb .bb-open { flex: 1 1 auto; justify-content: flex-start; gap: 12px; text-align: left; background: none; border-color: transparent; min-width: 0; padding: 6px 8px; }
+.bb-open-text { display: grid; gap: 1px; min-width: 0; }
+.bb-open strong { color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-open small { color: var(--muted); }
+.bb-kind { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; font-weight: 700; font-size: 13px;
+    color: var(--neon); background: var(--neon-dim); }
+.bb-kind.is-3d { color: #ffc107; background: #ffc10726; }
+/* Making and joining on the left, the file pair together on the right. */
+.bb-actions-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+/* A short note at the foot of a dialog, above its buttons. */
+.bb-info { margin: 4px 0 0; padding: 8px 10px; border-left: 2px solid var(--neon); border-radius: 4px; background: var(--neon-dim);
+    color: var(--fg); font-size: 12.5px; }
+
+/* ---- The board ---- */
+/* padding 0: the site's styles.css pads every section 40px top and bottom, which framed the board in black bands. */
+.bb-board { flex: 1 1 auto; min-height: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.bb-board.tray-left { grid-template-columns: auto minmax(0, 1fr); }
+.bb-board.tray-left .bb-tray { order: -1; border-left: 0; border-right: 1px solid var(--neon-dim); }
+.bb-stage { position: relative; min-width: 0; min-height: 0; background: #000; overflow: hidden; }
+.bb-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none;
+    -webkit-user-select: none; cursor: pointer; }
+.bb-stage canvas.turning { cursor: grab; }
+.bb-stage canvas:focus-visible { outline: 2px solid var(--neon); outline-offset: -2px; }
+
+/* Controls floating over the board, on frosted glass. */
+.bb-float { position: absolute; display: flex; align-items: center; gap: 2px; padding: 4px; background: var(--glass);
+    border: 1px solid var(--neon-dim); border-radius: 14px; box-shadow: 0 6px 20px #0008; backdrop-filter: blur(6px); }
+.bb-float-left { top: 8px; left: 8px; max-width: calc(100% - 290px); padding-right: 12px; }
+.bb-float-right { top: 8px; right: 8px; }
+.bb-titles { min-width: 0; display: flex; flex-direction: column; }
+.bb-titles h2 { margin: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-status { color: var(--neon); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-status:empty { display: none; }
+.bb-ground { bottom: 12px; left: 50%; transform: translateX(-50%); flex-wrap: wrap; justify-content: center; gap: 4px;
+    width: max-content; max-width: calc(100% - 24px); padding: 6px; }
+/* Zoom, bottom right. Where the board is too narrow for it beside the terrain tools, it steps aside while they are open. */
+.bb-stage { container-type: inline-size; }
+.bb-zoom { right: 8px; bottom: 12px; flex-direction: column; }
+@container (max-width: 800px) { .bb-ground:not([hidden]) ~ .bb-zoom { display: none; } }
+.bb-ground button, .bb-ground select { min-height: 34px; padding: 4px 10px; }
+
+.bb-chip { position: absolute; top: 60px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center;
+    background: var(--glass); border: 1px solid var(--neon); border-radius: 999px; padding: 4px 4px 4px 14px; max-width: calc(100% - 16px); }
+.bb-chip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb .bb-chip button { min-height: 30px; padding: 3px 12px; border-radius: 999px; }
+
+/* The selected token's card, placed over it by the page as the board pans and zooms. */
+.bb-card { position: absolute; left: 0; top: 0; z-index: 2; min-width: 200px; max-width: min(320px, calc(100% - 16px));
+    background: var(--glass); border: 1px solid var(--neon); border-radius: 12px; padding: 8px; box-shadow: 0 8px 24px #000a;
+    backdrop-filter: blur(6px); }
+.bb-card-name { margin: 0 4px 6px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-card-actions { display: flex; gap: 4px; }
+.bb .bb-card-actions button { flex: 1 1 0; flex-direction: column; gap: 2px; min-height: 0; padding: 6px 4px; font-size: 11.5px;
+    background: none; border-color: transparent; }
+.bb .bb-card-actions button:hover:not(:disabled) { background: var(--neon-dim); }
+.bb-card-actions .bb-icon { color: var(--neon); }
+.bb-card-actions .danger .bb-icon { color: var(--danger); }
+
+.bb-notes { position: absolute; left: 8px; right: 8px; bottom: 64px; display: grid; justify-items: center; gap: 6px; pointer-events: none; }
+.bb-note { background: var(--glass); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; max-width: 520px; }
+
+.bb-menu { margin: 0; inset: auto; position: fixed; top: 100px; right: 12px; left: auto; background: #05070bf2; border: 1px solid var(--neon-dim);
+    border-radius: 12px; padding: 4px; min-width: 220px; max-height: calc(100dvh - 120px); overflow-y: auto; box-shadow: 0 10px 30px #000c; }
+.bb-menu button { display: flex; justify-content: flex-start; width: 100%; text-align: left; background: none; border-color: transparent; }
+.bb-menu button:hover { background: var(--panel2); }
+.bb-menu hr { border: 0; border-top: 1px solid var(--line); margin: 4px; }
+
+/* ---- The tray: docked at the side, compact ---- */
+.bb-tray { width: clamp(264px, 24vw, 320px); box-sizing: border-box; background: var(--panel); border-left: 1px solid var(--neon-dim);
+    padding: 8px; display: grid; gap: 8px; grid-template-rows: auto auto auto minmax(0, 1fr) auto; min-height: 0; }
+.bb-tray-head { display: flex; align-items: center; gap: 4px; }
+.bb-tray-head h2 { margin: 0 0 0 4px; font-size: 15px; flex: 1 1 auto; }
+.bb .bb-tray-head .bb-icon-btn { width: 34px; height: 34px; }
+/* What the grid shows: picture tabs that wrap, the chosen one lit. */
+.bb-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 4px; }
+.bb .bb-group { flex-direction: column; gap: 2px; min-height: 0; padding: 4px 2px; font-size: 11px; color: var(--muted); background: #0b0d12; }
+.bb .bb-group.on { color: var(--neon); border-color: var(--neon); background: var(--neon-dim); }
+.bb-group canvas { width: 32px; height: 32px; image-rendering: pixelated; }
+.bb-group .bb-icon { width: 32px; height: 32px; padding: 5px; box-sizing: border-box; }
+.bb-group span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bb-tray-option { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.bb-tray-option:empty { display: none; }
+.bb-tray-label { display: grid; gap: 6px; min-width: 0; }
+.bb-label-wrap { position: relative; }
+.bb .bb-label-input { width: 100%; box-sizing: border-box; padding-right: 48px; }
+.bb-count { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 12px; }
+.bb-colours, .bb-skins { display: flex; flex-wrap: wrap; gap: 4px; }
+.bb .bb-swatch, .bb .bb-skin { width: 24px; height: 24px; min-height: 0; padding: 0; border-radius: 50%; border: 2px solid #0008; }
+.bb .bb-swatch[aria-checked="true"], .bb .bb-skin[aria-checked="true"] { outline: 2px solid var(--select); outline-offset: 1px; }
+.bb .bb-skin.as-drawn { background: conic-gradient(#f5d3c2, #b88662, #513222, #f5d3c2); }
+.bb input[type=color] { width: 36px; height: 28px; min-height: 0; padding: 2px; }
+.bb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 6px; overflow-y: auto; align-content: start; min-height: 60px; }
+.bb .bb-tile { aspect-ratio: 1; min-height: 0; padding: 2px; display: grid; place-items: center; background: #0b0d12; }
+.bb .bb-tile.on { border: 2px solid var(--select); }
+.bb-tile canvas { width: 100%; height: 100%; image-rendering: pixelated; }
+.bb .bb-tile-action { font-size: 24px; color: var(--neon); border-style: dashed; }
+.bb-tray-actions { display: flex; gap: 8px; }
+.bb-tray-actions button { flex: 1 1 0; }
+
+/* ---- Dialogs ---- */
+.bb-dialog { background: var(--panel); border: 1px solid var(--neon-dim); border-radius: 14px; padding: 0; width: min(440px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px); box-shadow: 0 20px 60px #000d; }
+.bb-dialog.wide { width: min(620px, calc(100vw - 24px)); }
+.bb-dialog::backdrop { background: #000a; }
+.bb-dialog h2 { margin: 0; padding: 16px 18px 6px; font-size: 18px; color: var(--neon); }
+.bb-dialog-body { padding: 6px 18px; overflow-y: auto; max-height: calc(100dvh - 170px); }
+.bb-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 18px 16px; }
+.bb-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.bb-field { display: grid; gap: 5px; min-width: 0; }
+/* Fields never wider than their dialog, however long an option's text. */
+.bb-dialog .bb-field > input, .bb-dialog .bb-field > select, .bb-dialog .bb-field > textarea { width: 100%; min-width: 0; box-sizing: border-box; }
+.bb-dialog-body:focus-visible { outline: none; }
+.bb-field > label, .bb-label { font-weight: 600; font-size: 13px; }
+.bb-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bb-seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.bb-switch { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; }
+.bb-switch small { grid-column: 1 / -1; }
+.bb-switch input { width: 40px; height: 22px; min-height: 0; accent-color: var(--neon); }
+.bb-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.bb-items li { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 4px 0; }
+.bb-items li.on .bb-grow { color: var(--neon); font-weight: 600; }
+.bb-items .bb-switch { grid-template-columns: auto auto; }
+.bb-items .bb-switch label { font-weight: 400; }
+.bb .bb-num, .bb-dialog .bb-num { width: 72px; }
+/* The Table picker: a picture of each table, the chosen one lit. */
+.bb-tables { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 10px; }
+.bb-dialog .bb-table { flex-direction: column; gap: 4px; padding: 4px 4px 6px; font-size: 12px; background: var(--panel2); }
+.bb-dialog .bb-table.on { border-color: var(--neon); background: var(--neon-dim); color: var(--neon); }
+.bb-table-pic { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; image-rendering: pixelated; border-radius: 5px; }
+.bb-table-pic.is-black { background: #000; }
+.bb-table-pic.bb-new-scene { width: 160px; border: 1px solid var(--line); }
+.bb-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 4px; margin-top: 10px; }
+.bb-choice { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; background: var(--panel2); cursor: pointer; }
+.bb-choice input { accent-color: var(--neon); min-height: 0; }
+.bb-dialog .bb-code { width: 100%; box-sizing: border-box; font: 12px/1.3 ui-monospace, Menlo, monospace; resize: vertical; word-break: break-all; }
+.bb-invite { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
+.bb-frames { display: flex; flex-wrap: wrap; gap: 8px; }
+.bb-frames figure { margin: 0; display: grid; justify-items: center; gap: 2px; }
+.bb-frames figcaption { font-size: 12px; color: var(--muted); }
+.bb-frame { image-rendering: pixelated; background: repeating-conic-gradient(#2a3346 0 25%, #1b2130 0 50%) 0 0 / 12px 12px; }
+
+/* Dice, drawn as the app draws them: each kind in its own shape and colour. */
+.bb-dice { display: grid; gap: 16px; justify-items: center; }
+.bb-dice-kinds { display: grid; grid-template-columns: repeat(4, auto); gap: clamp(6px, 2vw, 10px); justify-content: center; }
+.bb-die { position: relative; display: inline-grid; place-items: center; }
+.bb-dialog button.bb-die { width: clamp(48px, 15vw, 60px); height: clamp(48px, 15vw, 60px); min-height: 0; padding: 0; background: none; border: 0; border-radius: 50%; font-size: 17px; }
+.bb-dialog button.bb-die:hover:not(:disabled) { background: #ffffff10; }
+.bb-die-shape { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bb-die > span { position: relative; font-weight: 700; color: #fff; }
+.bb-die.d4 > span { padding-top: 26%; }
+.bb-dice-count { display: flex; align-items: center; gap: 18px; }
+.bb-dice-count output { min-width: 96px; text-align: center; font-size: 22px; font-weight: 700; }
+.bb-dialog .bb-dice-count button { width: 44px; height: 44px; border-radius: 50%; font-size: 20px; padding: 0; }
+.bb-dice-result { display: grid; gap: 8px; justify-items: center; min-height: 96px; align-content: start; }
+.bb-dice-faces { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.bb-dice-faces .bb-die { width: 46px; height: 46px; font-size: 15px; }
+.bb-dice-total { font-size: 20px; font-weight: 700; margin: 0; }
+.bb-dice-status { margin: 0; color: var(--muted); }
+
+.bb-foot { margin-top: 0; }
+
+/* A phone: the tray sits under the board, short, and scrolls. */
+@media (max-width: 720px) {
+    .bb-board, .bb-board.tray-left { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+    .bb-board.tray-left .bb-tray { order: 0; border-right: 0; }
+    .bb-tray { width: auto; height: 50dvh; border-left: 0; border-top: 1px solid var(--neon-dim); gap: 6px; padding: 6px 8px; }
+    .bb-tray-swap { display: none !important; }
+    /* The group tabs in one row that scrolls sideways, so the token grid keeps the room. */
+    .bb-groups { display: flex; overflow-x: auto; scrollbar-width: none; }
+    .bb .bb-group { flex: 0 0 58px; }
+    .bb-tray-head h2 { font-size: 14px; }
+    .bb-grid { grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); min-height: 0; }
+    /* The ten colours and the picker on one line at 320px. */
+    .bb .bb-swatch, .bb .bb-skin { width: 22px; height: 22px; }
+    .bb-tray-option { flex-wrap: nowrap; gap: 4px; }
+    .bb-colours, .bb-skins { gap: 3px; flex-wrap: nowrap; }
+    .bb input[type=color] { width: 30px; flex: none; }
+    /* Two even pairs: New board and Join, then Open file and Save all. */
+    .bb-actions-bar { display: grid; gap: 8px; }
+    .bb-actions-bar .bb-row { display: grid; grid-template-columns: 1fr 1fr; }
+    .bb-float-left { max-width: calc(100% - 268px); }
+    .bb .bb-float-right .bb-icon-btn { width: 36px; height: 36px; }
+    .bb-pair { grid-template-columns: 1fr; }
+}
+/* A narrow phone: Back and any Wi-Fi status on the left (the name is in the tab title), so all six tools fit. */
+@media (max-width: 420px) {
+    .bb-titles h2 { display: none; }
+    .bb-float-left { padding-right: 4px; }
+    .bb .bb-float-right .bb-icon-btn { width: 34px; }
+}

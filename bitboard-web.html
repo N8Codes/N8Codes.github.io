@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bit Board: a free virtual tabletop | N8Codes</title>
+    <meta name="description" content="A free 2D and 3D virtual tabletop grid in your browser, from the BitBoard app. Tokens, characters, terrain, dice and turns, and play over Wi-Fi with no server. No ads, no tracking.">
+    <link rel="icon" type="image/png" href="images/bitboard.png">
+    <link rel="apple-touch-icon" href="images/bitboard.png">
+    <meta name="theme-color" content="#0b0d12">
+    <link rel="canonical" href="https://n8codes.github.io/bitboard-web.html">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="bitboard-web.css?v=20261214a">
+    <script type="module" src="bitboard-web/main.js"></script>
+</head>
+<body class="bb-page">
+<header class="bb-head">
+    <nav class="nav">
+        <a class="brand" href="index.html">N8Codes</a>
+        <div class="links">
+            <a href="index.html#games">Games</a>
+            <a href="index.html#apps">Apps</a>
+            <a href="privacy.html">Privacy</a>
+        </div>
+    </nav>
+</header>
+
+<main class="bb" id="bb">
+    <noscript><p class="bb-noscript">Bit Board needs JavaScript to run. Nothing is loaded from anywhere else, and your boards stay in this browser.</p></noscript>
+
+    <section id="bb-list" class="bb-list" aria-labelledby="bb-list-title">
+        <div class="bb-list-head">
+            <h1 id="bb-list-title">Bit Board</h1>
+            <p class="bb-tagline">A free 2D and 3D tabletop for any game or map.</p>
+            <div class="bb-actions-bar">
+                <div class="bb-row">
+                    <button type="button" id="bb-new" class="primary" data-icon="add">New board</button>
+                    <button type="button" id="bb-join" data-icon="wifi">Join (beta)</button>
+                </div>
+                <div class="bb-row" role="group" aria-label="Files">
+                    <button type="button" id="bb-import" data-icon="open">Open file</button>
+                    <button type="button" id="bb-export-all" data-icon="save">Save all</button>
+                </div>
+            </div>
+        </div>
+        <p id="bb-empty" class="bb-empty" hidden>No boards yet. Start a new board, or open a saved board file.</p>
+        <ul id="bb-boards" class="bb-boards"></ul>        <div id="bb-row-menu" class="bb-menu" popover></div>
+    </section>
+
+    <section id="bb-board" class="bb-board" hidden aria-labelledby="bb-title">
+        <div class="bb-stage">
+            <canvas id="bb-canvas" tabindex="0" aria-label="Board. Arrow keys move a cursor, Enter taps, Shift+Enter adds to a group." aria-describedby="bb-live"></canvas>
+
+            <div class="bb-float bb-float-left">
+                <button type="button" id="bb-back" class="bb-icon-btn" data-icon="back" aria-label="Back to boards" title="Back to boards"></button>
+                <div class="bb-titles">
+                    <h2 id="bb-title"></h2>
+                    <span id="bb-status" class="bb-status"></span>
+                </div>
+            </div>
+            <div class="bb-float bb-float-right" role="toolbar" aria-label="Board">
+                <button type="button" id="bb-add" class="bb-icon-btn" data-icon="add" aria-label="Add pieces" title="Add pieces"></button>
+                <button type="button" id="bb-dice" class="bb-icon-btn" data-icon="dice" aria-label="Dice" title="Dice"></button>
+                <button type="button" id="bb-turns" class="bb-icon-btn" data-icon="turns" aria-label="Turns" title="Turns"></button>
+                <button type="button" id="bb-undo" class="bb-icon-btn" data-icon="undo" aria-label="Undo" title="Undo (Ctrl+Z)"></button>
+                <button type="button" id="bb-redo" class="bb-icon-btn" data-icon="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"></button>
+                <button type="button" id="bb-more" class="bb-icon-btn" data-icon="more" popovertarget="bb-menu" aria-label="More" title="More"></button>
+            </div>
+            <div id="bb-menu" class="bb-menu" popover></div>
+
+            <div id="bb-turn" class="bb-chip" hidden>
+                <span id="bb-turn-text"></span>
+                <button type="button" id="bb-next">Next</button>
+            </div>
+
+            <div id="bb-card" class="bb-card" role="group" aria-labelledby="bb-card-name" hidden>
+                <p id="bb-card-name" class="bb-card-name"></p>
+                <div class="bb-card-actions">
+                    <button type="button" id="bb-rotate" data-icon="rotate" title="Rotate (R)">Rotate</button>
+                    <button type="button" id="bb-edit" data-icon="edit">Edit</button>
+                    <button type="button" id="bb-delete" class="danger" data-icon="delete" title="Delete (Del)">Delete</button>
+                    <button type="button" id="bb-done" data-icon="done" title="Done (Esc)">Done</button>
+                </div>
+            </div>
+
+            <div id="bb-ground" class="bb-float bb-ground" role="toolbar" aria-label="Terrain" hidden>
+                <button type="button" data-tool="RAISE">Raise</button>
+                <button type="button" data-tool="LOWER">Lower</button>
+                <button type="button" data-tool="BLOCK">Block</button>
+                <button type="button" data-tool="HOLE">Hole</button>
+                <button type="button" data-tool="PAINT">Paint</button>
+                <select id="bb-paint" aria-label="Ground to paint"></select>
+                <button type="button" id="bb-fill">Fill board</button>
+                <button type="button" id="bb-generate">Generate</button>
+                <button type="button" id="bb-ground-done" class="primary">Done</button>
+            </div>
+
+            <div class="bb-float bb-zoom" role="group" aria-label="Select and zoom">
+                <button type="button" id="bb-select" class="bb-icon-btn" data-icon="select" aria-label="Select a group" aria-pressed="false" title="Select a group: drag a box round tokens (Shift+drag)"></button>
+                <button type="button" id="bb-zoom-in" class="bb-icon-btn" data-icon="zoomin" aria-label="Zoom in" title="Zoom in (+)"></button>
+                <button type="button" id="bb-zoom-out" class="bb-icon-btn" data-icon="zoomout" aria-label="Zoom out" title="Zoom out (-)"></button>
+            </div>
+
+            <div id="bb-note" class="bb-notes" role="status" aria-live="polite"></div>
+            <p id="bb-live" class="visually-hidden" aria-live="polite"></p>
+        </div>
+
+        <aside id="bb-tray" class="bb-tray" aria-label="Add pieces" hidden></aside>
+    </section>
+</main>
+
+<footer class="bb-foot">
+    <div class="container">
+        <span>© 2026 N. W. Heard. All rights reserved.</span>
+        <a href="bitboard.html">The BitBoard app</a>
+        <a href="privacy-bitboard-web.html">Privacy Policy</a>
+    </div>
+</footer>
+</body>
+</html>
