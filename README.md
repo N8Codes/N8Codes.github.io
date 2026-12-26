@@ -18,6 +18,7 @@ Everything listed follows the same rules: no ads, no tracking, no accounts.
 | PixelArtBoard (sprite editor, browser port of the desktop app) | `pixelartboard.html`, `privacy-pixelartboard.html` |
 | Character sheets | `sheets.html`, `privacy-sheets.html` |
 | Dungeon Lore (archive) | `ttrpg.html` |
+| 3D prints (custom designed statues, tools, sewing buttons, fishing lures, storage) | `3d-prints.html` |
 
 `index.html` is the home page and `privacy.html` lists every policy.
 
@@ -30,7 +31,8 @@ Everything listed follows the same rules: no ads, no tracking, no accounts.
 | `sheets/` | Character sheet code (ES modules, no libraries). |
 | `pc/` | PC builder code, styles and pixel art. |
 | `pixelartboard/` | PixelArtBoard code (ES modules, no libraries). GPL v3 or later, `pixelartboard/LICENSE.txt`; the rest of the site is not. |
-| `_tools/` | Dev scripts, not published. `learn_pages.py` generates the `learn-pc*.html` pages and `pc/builder/content.js`; `pab_fixtures.py` writes PixelArtBoard's test fixtures from the desktop app; `art/` draws icons and textures. |
+| `_tools/` | Dev scripts, not published. `learn_pages.py` generates the `learn-pc*.html` pages and `pc/builder/content.js`; `prints_page.py` generates `3d-prints.html`; `pab_fixtures.py` writes PixelArtBoard's test fixtures from the desktop app; `art/` draws icons and textures. |
+| `3d-prints.css`, `prints/`, `images/prints/` | The 3D prints page: its styles, the copy-email script, and a tile and a full-size picture per piece. |
 | `_tests/` | Tests, not published. `_tests/fixtures/` is generated and not committed. |
 | `noted.html`, `noted-about.html` | Staged Noted pages, not linked and not indexed. |
 | `dungeonlore*`, `home.html`, `home.style.css`, `script.js`, `style.css` | The Dungeon Lore app loaded by `ttrpg.html` (GPL v2, `License.GPL2`; Copyright (C) 2019-2026 N. W. Heard). |
@@ -44,7 +46,8 @@ Everything listed follows the same rules: no ads, no tracking, no accounts.
   dependencies and billing before writing or changing one.
 - The main site has no JavaScript and loads nothing from other sites. The
   character sheets, the PC builder, PixelArtBoard and Dungeon Lore are the
-  exceptions, and they load nothing third-party either.
+  exceptions, and they load nothing third-party either. The 3D prints page
+  loads one small script for its copy-email button.
 
 ## Develop
 
@@ -52,6 +55,7 @@ Everything listed follows the same rules: no ads, no tracking, no accounts.
 python3 -m http.server 8000          # preview; the sheets, builder and PixelArtBoard need a server
 node --test '_tests/*.test.mjs'      # Node 22 or newer
 python3 -I _tools/learn_pages.py .   # after editing the guide's content
+python3 -I _tools/prints_page.py .  # after editing the 3D prints list or adding pictures
 # PixelArtBoard's fixtures, from the desktop app (rerun when it changes; without them those tests skip):
 ~/Development/PixelArtBoard/.venv/bin/python -I _tools/pab_fixtures.py ~/Development/PixelArtBoard
 ```

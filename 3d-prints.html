@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D prints: custom statues, tools, buttons, lures and storage | N8Codes</title>
+    <meta name="description" content="Custom designed 3D prints by N8Codes: statues, tools, sewing buttons, fishing lures and storage, each with a suggested material.">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta name="theme-color" content="#15803d">
+    <link rel="canonical" href="https://n8codes.github.io/3d-prints.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="N8Codes">
+    <meta property="og:title" content="3D prints: custom statues, tools, buttons, lures and storage | N8Codes">
+    <meta property="og:description" content="Custom designed 3D prints by N8Codes: statues, tools, sewing buttons, fishing lures and storage, each with a suggested material.">
+    <meta property="og:url" content="https://n8codes.github.io/3d-prints.html">
+    <meta property="og:image" content="https://n8codes.github.io/images/prints/dragon-full.jpg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="3d-prints.css?v=20261226a">
+    <script src="prints/copy.js?v=20261226a" defer></script>
+</head>
+<body>
+    <header class="container">
+        <nav class="nav">
+            <a class="brand" href="index.html">N8Codes</a>
+            <div class="links">
+                <a href="#statues">Statues</a>
+                <a href="#tools">Tools</a>
+                <a href="#buttons">Sewing buttons</a>
+                <a href="#lures">Fishing lures</a>
+                <a href="#storage">Storage</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="hero">
+                <h1>3D prints</h1>
+                <p class="tagline">Custom designed statues, tools, sewing buttons, fishing lures and storage.</p>
+                <div class="downloads">
+                    <a class="btn" href="mailto:n8codesandcreates@gmail.com">Email a request</a>
+                    <span class="email-chip">
+                        <span class="email" id="email-text">n8codesandcreates@gmail.com</span>
+                        <button class="copy" id="copy-email" type="button" data-email="n8codesandcreates@gmail.com" aria-label="Copy email address" title="Copy email address" hidden>
+                            <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                            <svg class="i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                        </button>
+                        <span class="copy-status" id="copy-status" role="status"></span>
+                    </span>
+                </div>
+                <p class="note-line">For requests, questions and pricing.</p>
+                <p class="note-line">Pictures are renders of the print files. Select one to see it full size.</p>
+            </section>
+        </div>
+
+        <section class="alt print-section" id="statues">
+            <div class="container">
+                <h2>Statues</h2>
+                <p class="section-intro">18 display pieces, all suggested in PLA<button class="info" type="button" popovertarget="info-pla" aria-label="About PLA">i</button>. Shapes start in the Meshy AI generator, then are made printable by hand.</p>
+                <div class="prints tall">
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-dragon" aria-label="View European dragon full size"><img src="images/prints/dragon.jpg" alt="Render of a seated dragon on a rock" width="720" height="900"></button>
+                        <figcaption><h3>European dragon</h3><p class="what">Seated dragon on a rock. 155 mm tall.</p><p class="suggest"><span class="mat">PLA</span><button class="info" type="button" popovertarget="m-dragon" aria-label="Why PLA for the European dragon">i</button></p></figcaption>
+                        <div class="viewer" id="v-dragon" popover><button type="button" popovertarget="v-dragon" popovertargetaction="hide" aria-label="Close"><img src="images/prints/dragon-full.jpg" alt="Render of a seated dragon on a rock, full size" width="700" height="900" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-unicorn" aria-label="View Rearing unicorn full size"><img src="images/prints/unicorn.jpg" alt="Render of a rearing unicorn on a grass base" width="720" height="900"></button>
+                        <figcaption><h3>Rearing unicorn</h3><p class="what">Unicorn rearing on its hind legs. 161 mm tall.</p><p class="suggest"><span class="mat">PLA</span><button class="info" type="button" popovertarget="m-unicorn" aria-label="Why PLA for the rearing unicorn">i</button></p></figcaption>
+                        <div class="viewer" id="v-unicorn" popover><button type="button" popovertarget="v-unicorn" popovertargetaction="hide" aria-label="Close"><img src="images/prints/unicorn-full.jpg" alt="Render of a rearing unicorn on a grass base, full size" width="700" height="900" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-knight" aria-label="View Longsword knight full size"><img src="images/prints/knight.jpg" alt="Render of an armored knight with a longsword" width="720" height="900"></button>
+                        <figcaption><h3>Longsword knight</h3><p class="what">Armored knight with a longsword. 174 mm tall.</p><p class="suggest"><span class="mat">PLA</span><button class="info" type="button" popovertarget="m-knight" aria-label="Why PLA for the longsword knight">i</button></p></figcaption>
+                        <div class="viewer" id="v-knight" popover><button type="button" popovertarget="v-knight" popovertargetaction="hide" aria-label="Close"><img src="images/prints/knight-full.jpg" alt="Render of an armored knight with a longsword, full size" width="700" height="900" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-yule-father" aria-label="View Yule Father full size"><img src="images/prints/yule-father.jpg" alt="Render of a robed winter gift-bringer with a staff and sack" width="720" height="900"></button>
+                        <figcaption><h3>Yule Father</h3><p class="what">Robed gift-bringer with staff and sack. 164 mm tall.</p><p class="suggest"><span class="mat">PLA</span><button class="info" type="button" popovertarget="m-yule-father" aria-label="Why PLA for the Yule Father">i</button></p></figcaption>
+                        <div class="viewer" id="v-yule-father" popover><button type="button" popovertarget="v-yule-father" popovertargetaction="hide" aria-label="Close"><img src="images/prints/yule-father-full.jpg" alt="Render of a robed winter gift-bringer with a staff and sack, full size" width="900" height="900" loading="lazy"></button></div>
+                    </figure>
+                </div>
+                <details class="more">
+                    <summary>14 more statues</summary>
+                    <div class="prints small tall">
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-shield-knight" aria-label="View Shield knight full size"><img src="images/prints/shield-knight.jpg" alt="Render of an armored knight with a shield and a raised sword" width="480" height="600" loading="lazy"></button>
+                        <figcaption><h3>Shield knight</h3></figcaption>
+                        <div class="viewer" id="v-shield-knight" popover><button type="button" popovertarget="v-shield-knight" popovertargetaction="hide" aria-label="Close"><img src="images/prints/shield-knight-full.jpg" alt="Render of an armored knight with a shield and a raised sword, full size" width="700" height="900" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-ares" aria-label="View Ares full size"><img src="images/prints/ares.jpg" alt="Render of Ares with a spear and round shield" width="480" height="600" loading="lazy"></button>
+                        <figcaption><h3>Ares</h3></figcaption>
+                        <div class="viewer" id="v-ares" popover><button type="button" popovertarget="v-ares" popovertargetaction="hide" aria-label="Close"><img src="images/prints/ares-full.jpg" alt="Render of Ares with a spear and round shield, full size" width="800" height="800" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-athena" aria-label="View Athena full size"><img src="images/prints/athena.jpg" alt="Render of Athena with a spear, shield and owl" width="480" height="600" loading="lazy"></button>
+                        <figcaption><h3>Athena</h3></figcaption>
+                        <div class="viewer" id="v-athena" popover><button type="button" popovertarget="v-athena" popovertargetaction="hide" aria-label="Close"><img src="images/prints/athena-full.jpg" alt="Render of Athena with a spear, shield and owl, full size" width="800" height="800" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-barbarian-victory" aria-label="View Barbarian victory full size"><img src="images/prints/barbarian-victory.jpg" alt="Render of a barbarian raising an axe over a fallen knight" width="480" height="600" loading="lazy"></button>
+                        <figcaption><h3>Barbarian victory</h3></figcaption>
+                        <div class="viewer" id="v-barbarian-victory" popover><button type="button" popovertarget="v-barbarian-victory" popovertargetaction="hide" aria-label="Close"><img src="images/prints/barbarian-victory-full.jpg" alt="Render of a barbarian raising an axe over a fallen knight, full size" width="700" height="700" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-outlaw-archer" aria-label="View Outlaw archer full size"><img src="images/prints/outlaw-archer.jpg" alt="Render of an archer at full draw" width="480" height="600" loading="lazy"></button>
+                        <figcaption><h3>Outlaw archer</h3></figcaption>
+                        <div class="viewer" id="v-outlaw-archer" popover><button type="button" popovertarget="v-outlaw-archer" popovertargetaction="hide" aria-label="Close"><img src="images/prints/outlaw-archer-full.jpg" alt="Render of an archer at full draw, full size" width="900" height="900" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-resting-ronin" aria-label="View Resting ronin full size"><img src="images/prints/resting-ronin.jpg" alt="Render of a seated ronin in a straw hat resting on his sword" width="480" height="600" loading="lazy"></button>
+                        <figcaption><h3>Resting ronin</h3></figcaption>
+                        <div class="viewer" id="v-resting-ronin" popover><button type="button" popovertarget="v-resting-ronin" popovertargetaction="hide" aria-label="Close"><img src="images/prints/resting-ronin-full.jpg" alt="Render of a seated ronin in a straw hat resting on his sword, full size" width="960" height="1200" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-cthulhu-bust" aria-label="View Cthulhu bust full size"><img src="images/prints/cthulhu-bust.jpg" alt="Render of a winged, tentacled bust" width="480" height="600" loading="lazy"></button>
+                        <figcaption><h3>Cthulhu bust</h3></figcaption>
+                        <div class="viewer" id="v-cthulhu-bust" popover><button type="button" popovertarget="v-cthulhu-bust" popovertargetaction="hide" aria-label="Close"><img src="images/prints/cthulhu-bust-full.jpg" alt="Render of a winged, tentacled bust, full size" width="700" height="700" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-ossuary-keep" aria-label="View Ossuary keep full size"><img src="images/prints/ossuary-keep.jpg" alt="Render of a gothic keep on a mound of bones" width="480" height="600" loading="lazy"></button>
+                        <figcaption><h3>Ossuary keep</h3></figcaption>
+                        <div class="viewer" id="v-ossuary-keep" popover><button type="button" popovertarget="v-ossuary-keep" popovertargetaction="hide" aria-label="Close"><img src="images/prints/ossuary-keep-full.jpg" alt="Render of a gothic keep on a mound of bones, full size" width="700" height="700" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-lich" aria-label="View Lich full size"><img src="images/prints/lich.jpg" alt="Render of a crowned lich with a staff and book" width="480" height="600" loading="lazy"></button>
+                        <figcaption><h3>Lich</h3></figcaption>
+                        <div class="viewer" id="v-lich" popover><button type="button" popovertarget="v-lich" popovertargetaction="hide" aria-label="Close"><img src="images/prints/lich-full.jpg" alt="Render of a crowned lich with a staff and book, full size" width="700" height="700" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-vampire-lord" aria-label="View Vampire lord full size"><img src="images/prints/vampire-lord.jpg" alt="Render of a vampire lord in a long coat" width="480" height="600" loading="lazy"></button>
+                        <figcaption><h3>Vampire lord</h3></figcaption>
+                        <div class="viewer" id="v-vampire-lord" popover><button type="button" popovertarget="v-vampire-lord" popovertargetaction="hide" aria-label="Close"><img src="images/prints/vampire-lord-full.jpg" alt="Render of a vampire lord in a long coat, full size" width="700" height="700" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-skeleton-warrior" aria-label="View Skeleton warrior full size"><img src="images/prints/skeleton-warrior.jpg" alt="Render of a skeleton warrior" width="480" height="600" loading="lazy"></button>
+                        <figcaption><h3>Skeleton warrior</h3></figcaption>
+                        <div class="viewer" id="v-skeleton-warrior" popover><button type="button" popovertarget="v-skeleton-warrior" popovertargetaction="hide" aria-label="Close"><img src="images/prints/skeleton-warrior-full.jpg" alt="Render of a skeleton warrior, full size" width="700" height="700" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-skeleton-archer" aria-label="View Skeleton archer full size"><img src="images/prints/skeleton-archer.jpg" alt="Render of a skeleton archer" width="480" height="600" loading="lazy"></button>
+                        <figcaption><h3>Skeleton archer</h3></figcaption>
+                        <div class="viewer" id="v-skeleton-archer" popover><button type="button" popovertarget="v-skeleton-archer" popovertargetaction="hide" aria-label="Close"><img src="images/prints/skeleton-archer-full.jpg" alt="Render of a skeleton archer, full size" width="700" height="700" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-skeleton-mage" aria-label="View Skeleton mage full size"><img src="images/prints/skeleton-mage.jpg" alt="Render of a skeleton mage" width="480" height="600" loading="lazy"></button>
+                        <figcaption><h3>Skeleton mage</h3></figcaption>
+                        <div class="viewer" id="v-skeleton-mage" popover><button type="button" popovertarget="v-skeleton-mage" popovertargetaction="hide" aria-label="Close"><img src="images/prints/skeleton-mage-full.jpg" alt="Render of a skeleton mage, full size" width="700" height="700" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-krampus" aria-label="View Krampus full size"><img src="images/prints/krampus.jpg" alt="Render of a crouching Krampus" width="480" height="600" loading="lazy"></button>
+                        <figcaption><h3>Krampus</h3></figcaption>
+                        <div class="viewer" id="v-krampus" popover><button type="button" popovertarget="v-krampus" popovertargetaction="hide" aria-label="Close"><img src="images/prints/krampus-full.jpg" alt="Render of a crouching Krampus, full size" width="960" height="1200" loading="lazy"></button></div>
+                    </figure>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="print-section" id="tools">
+            <div class="container">
+                <h2>Tools</h2>
+                <p class="section-intro">Light-duty hand tools for the workbench.</p>
+                <div class="prints">
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-clamp" aria-label="View Screw clamp full size"><img src="images/prints/clamp.jpg" alt="Render of a small C-clamp with a printed screw" width="800" height="600" loading="lazy"></button>
+                        <figcaption><h3>Screw clamp</h3><p class="what">C-clamp that opens to 80 mm. Four printed parts, no metal or glue.</p><p class="suggest"><span class="mat">PETG</span><button class="info" type="button" popovertarget="m-clamp" aria-label="Why PETG for the screw clamp">i</button></p></figcaption>
+                        <div class="viewer" id="v-clamp" popover><button type="button" popovertarget="v-clamp" popovertargetaction="hide" aria-label="Close"><img src="images/prints/clamp-full.jpg" alt="Render of a small C-clamp with a printed screw, full size" width="1200" height="900" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-mallet" aria-label="View Mallet full size"><img src="images/prints/mallet.jpg" alt="Render of a joiner&#x27;s mallet with a wedged handle" width="800" height="600" loading="lazy"></button>
+                        <figcaption><h3>Mallet</h3><p class="what">Joiner&#x27;s mallet. The handle wedges into the head, no glue or screws.</p><p class="suggest"><span class="mat">PETG</span><button class="info" type="button" popovertarget="m-mallet" aria-label="Why PETG for the mallet">i</button></p></figcaption>
+                        <div class="viewer" id="v-mallet" popover><button type="button" popovertarget="v-mallet" popovertargetaction="hide" aria-label="Close"><img src="images/prints/mallet-full.jpg" alt="Render of a joiner&#x27;s mallet with a wedged handle, full size" width="1200" height="1200" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-protractor" aria-label="View Protractor full size"><img src="images/prints/protractor.jpg" alt="Render of a half-circle protractor marked 0 to 180 degrees" width="800" height="600" loading="lazy"></button>
+                        <figcaption><h3>Protractor</h3><p class="what">Half circle, 0 to 180 degrees, a tick every degree. 100 mm wide.</p><p class="suggest"><span class="mat">PLA</span><button class="info" type="button" popovertarget="m-protractor" aria-label="Why PLA for the protractor">i</button></p></figcaption>
+                        <div class="viewer" id="v-protractor" popover><button type="button" popovertarget="v-protractor" popovertargetaction="hide" aria-label="Close"><img src="images/prints/protractor-full.jpg" alt="Render of a half-circle protractor marked 0 to 180 degrees, full size" width="1200" height="644" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-rulers" aria-label="View Rulers full size"><img src="images/prints/rulers.jpg" alt="Render of a 9 inch ruler and a 4 inch ruler, each marked in inches and centimeters" width="800" height="600" loading="lazy"></button>
+                        <figcaption><h3>Rulers</h3><p class="what">9 inch and 4 inch, marked in inches and centimeters.</p><p class="suggest"><span class="mat">PLA</span><button class="info" type="button" popovertarget="m-rulers" aria-label="Why PLA for the rulers">i</button></p></figcaption>
+                        <div class="viewer" id="v-rulers" popover><button type="button" popovertarget="v-rulers" popovertargetaction="hide" aria-label="Close"><img src="images/prints/rulers-full.jpg" alt="Render of a 9 inch ruler and a 4 inch ruler, each marked in inches and centimeters, full size" width="1200" height="422" loading="lazy"></button></div>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="alt print-section" id="buttons">
+            <div class="container">
+                <h2>Sewing buttons</h2>
+                <p class="section-intro">33 designs, plain and filigree, in PLA or PETG<button class="info" type="button" popovertarget="info-buttons" aria-label="About button materials">i</button>.</p>
+                <div class="prints small">
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-maple-leaf" aria-label="View Maple leaf full size"><img src="images/prints/button-maple-leaf.jpg" alt="Render of the maple leaf sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Maple leaf</h3></figcaption>
+                        <div class="viewer" id="v-button-maple-leaf" popover><button type="button" popovertarget="v-button-maple-leaf" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-maple-leaf-full.jpg" alt="Render of the maple leaf sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-filigree-maple-leaf" aria-label="View Filigree maple leaf full size"><img src="images/prints/button-filigree-maple-leaf.jpg" alt="Render of the filigree maple leaf sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Filigree maple leaf</h3></figcaption>
+                        <div class="viewer" id="v-button-filigree-maple-leaf" popover><button type="button" popovertarget="v-button-filigree-maple-leaf" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-filigree-maple-leaf-full.jpg" alt="Render of the filigree maple leaf sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-leaf" aria-label="View Leaf full size"><img src="images/prints/button-leaf.jpg" alt="Render of the leaf sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Leaf</h3></figcaption>
+                        <div class="viewer" id="v-button-leaf" popover><button type="button" popovertarget="v-button-leaf" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-leaf-full.jpg" alt="Render of the leaf sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-filigree-leaf" aria-label="View Filigree leaf full size"><img src="images/prints/button-filigree-leaf.jpg" alt="Render of the filigree leaf sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Filigree leaf</h3></figcaption>
+                        <div class="viewer" id="v-button-filigree-leaf" popover><button type="button" popovertarget="v-button-filigree-leaf" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-filigree-leaf-full.jpg" alt="Render of the filigree leaf sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-wavy-leaf" aria-label="View Wavy leaf full size"><img src="images/prints/button-wavy-leaf.jpg" alt="Render of the wavy leaf sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Wavy leaf</h3></figcaption>
+                        <div class="viewer" id="v-button-wavy-leaf" popover><button type="button" popovertarget="v-button-wavy-leaf" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-wavy-leaf-full.jpg" alt="Render of the wavy leaf sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-filigree-wavy-leaf" aria-label="View Filigree wavy leaf full size"><img src="images/prints/button-filigree-wavy-leaf.jpg" alt="Render of the filigree wavy leaf sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Filigree wavy leaf</h3></figcaption>
+                        <div class="viewer" id="v-button-filigree-wavy-leaf" popover><button type="button" popovertarget="v-button-filigree-wavy-leaf" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-filigree-wavy-leaf-full.jpg" alt="Render of the filigree wavy leaf sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-oak-leaf" aria-label="View Oak leaf full size"><img src="images/prints/button-oak-leaf.jpg" alt="Render of the oak leaf sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Oak leaf</h3></figcaption>
+                        <div class="viewer" id="v-button-oak-leaf" popover><button type="button" popovertarget="v-button-oak-leaf" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-oak-leaf-full.jpg" alt="Render of the oak leaf sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-aspen-leaf" aria-label="View Aspen leaf full size"><img src="images/prints/button-aspen-leaf.jpg" alt="Render of the aspen leaf sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Aspen leaf</h3></figcaption>
+                        <div class="viewer" id="v-button-aspen-leaf" popover><button type="button" popovertarget="v-button-aspen-leaf" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-aspen-leaf-full.jpg" alt="Render of the aspen leaf sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-walnut-leaf" aria-label="View Walnut leaf full size"><img src="images/prints/button-walnut-leaf.jpg" alt="Render of the walnut leaf sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Walnut leaf</h3></figcaption>
+                        <div class="viewer" id="v-button-walnut-leaf" popover><button type="button" popovertarget="v-button-walnut-leaf" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-walnut-leaf-full.jpg" alt="Render of the walnut leaf sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-dogwood-leaf" aria-label="View Dogwood leaf full size"><img src="images/prints/button-dogwood-leaf.jpg" alt="Render of the dogwood leaf sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Dogwood leaf</h3></figcaption>
+                        <div class="viewer" id="v-button-dogwood-leaf" popover><button type="button" popovertarget="v-button-dogwood-leaf" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-dogwood-leaf-full.jpg" alt="Render of the dogwood leaf sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                </div>
+                <details class="more">
+                    <summary>23 more buttons</summary>
+                    <div class="prints small">
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-bunny" aria-label="View Bunny full size"><img src="images/prints/button-bunny.jpg" alt="Render of the bunny sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Bunny</h3></figcaption>
+                        <div class="viewer" id="v-button-bunny" popover><button type="button" popovertarget="v-button-bunny" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-bunny-full.jpg" alt="Render of the bunny sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-christmas-tree" aria-label="View Christmas tree full size"><img src="images/prints/button-christmas-tree.jpg" alt="Render of the christmas tree sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Christmas tree</h3></figcaption>
+                        <div class="viewer" id="v-button-christmas-tree" popover><button type="button" popovertarget="v-button-christmas-tree" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-christmas-tree-full.jpg" alt="Render of the christmas tree sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-clover" aria-label="View Clover full size"><img src="images/prints/button-clover.jpg" alt="Render of the clover sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Clover</h3></figcaption>
+                        <div class="viewer" id="v-button-clover" popover><button type="button" popovertarget="v-button-clover" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-clover-full.jpg" alt="Render of the clover sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-filigree-bunny" aria-label="View Filigree bunny full size"><img src="images/prints/button-filigree-bunny.jpg" alt="Render of the filigree bunny sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Filigree bunny</h3></figcaption>
+                        <div class="viewer" id="v-button-filigree-bunny" popover><button type="button" popovertarget="v-button-filigree-bunny" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-filigree-bunny-full.jpg" alt="Render of the filigree bunny sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-filigree-christmas-tree" aria-label="View Filigree Christmas tree full size"><img src="images/prints/button-filigree-christmas-tree.jpg" alt="Render of the filigree Christmas tree sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Filigree Christmas tree</h3></figcaption>
+                        <div class="viewer" id="v-button-filigree-christmas-tree" popover><button type="button" popovertarget="v-button-filigree-christmas-tree" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-filigree-christmas-tree-full.jpg" alt="Render of the filigree Christmas tree sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-filigree-clover" aria-label="View Filigree clover full size"><img src="images/prints/button-filigree-clover.jpg" alt="Render of the filigree clover sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Filigree clover</h3></figcaption>
+                        <div class="viewer" id="v-button-filigree-clover" popover><button type="button" popovertarget="v-button-filigree-clover" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-filigree-clover-full.jpg" alt="Render of the filigree clover sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-filigree-gear" aria-label="View Filigree gear full size"><img src="images/prints/button-filigree-gear.jpg" alt="Render of the filigree gear sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Filigree gear</h3></figcaption>
+                        <div class="viewer" id="v-button-filigree-gear" popover><button type="button" popovertarget="v-button-filigree-gear" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-filigree-gear-full.jpg" alt="Render of the filigree gear sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-filigree-heart" aria-label="View Filigree heart full size"><img src="images/prints/button-filigree-heart.jpg" alt="Render of the filigree heart sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Filigree heart</h3></figcaption>
+                        <div class="viewer" id="v-button-filigree-heart" popover><button type="button" popovertarget="v-button-filigree-heart" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-filigree-heart-full.jpg" alt="Render of the filigree heart sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-filigree-jack-o-lantern" aria-label="View Filigree jack-o&#x27;-lantern full size"><img src="images/prints/button-filigree-jack-o-lantern.jpg" alt="Render of the filigree jack-o&#x27;-lantern sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Filigree jack-o&#x27;-lantern</h3></figcaption>
+                        <div class="viewer" id="v-button-filigree-jack-o-lantern" popover><button type="button" popovertarget="v-button-filigree-jack-o-lantern" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-filigree-jack-o-lantern-full.jpg" alt="Render of the filigree jack-o&#x27;-lantern sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-filigree-medallion" aria-label="View Filigree medallion full size"><img src="images/prints/button-filigree-medallion.jpg" alt="Render of the filigree medallion sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Filigree medallion</h3></figcaption>
+                        <div class="viewer" id="v-button-filigree-medallion" popover><button type="button" popovertarget="v-button-filigree-medallion" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-filigree-medallion-full.jpg" alt="Render of the filigree medallion sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-filigree-rose" aria-label="View Filigree rose full size"><img src="images/prints/button-filigree-rose.jpg" alt="Render of the filigree rose sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Filigree rose</h3></figcaption>
+                        <div class="viewer" id="v-button-filigree-rose" popover><button type="button" popovertarget="v-button-filigree-rose" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-filigree-rose-full.jpg" alt="Render of the filigree rose sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-filigree-s-curve-leaf" aria-label="View Filigree S-curve leaf full size"><img src="images/prints/button-filigree-s-curve-leaf.jpg" alt="Render of the filigree S-curve leaf sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Filigree S-curve leaf</h3></figcaption>
+                        <div class="viewer" id="v-button-filigree-s-curve-leaf" popover><button type="button" popovertarget="v-button-filigree-s-curve-leaf" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-filigree-s-curve-leaf-full.jpg" alt="Render of the filigree S-curve leaf sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-filigree-shield" aria-label="View Filigree shield full size"><img src="images/prints/button-filigree-shield.jpg" alt="Render of the filigree shield sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Filigree shield</h3></figcaption>
+                        <div class="viewer" id="v-button-filigree-shield" popover><button type="button" popovertarget="v-button-filigree-shield" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-filigree-shield-full.jpg" alt="Render of the filigree shield sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-filigree-snowflake" aria-label="View Filigree snowflake full size"><img src="images/prints/button-filigree-snowflake.jpg" alt="Render of the filigree snowflake sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Filigree snowflake</h3></figcaption>
+                        <div class="viewer" id="v-button-filigree-snowflake" popover><button type="button" popovertarget="v-button-filigree-snowflake" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-filigree-snowflake-full.jpg" alt="Render of the filigree snowflake sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-filigree-snowman" aria-label="View Filigree snowman full size"><img src="images/prints/button-filigree-snowman.jpg" alt="Render of the filigree snowman sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Filigree snowman</h3></figcaption>
+                        <div class="viewer" id="v-button-filigree-snowman" popover><button type="button" popovertarget="v-button-filigree-snowman" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-filigree-snowman-full.jpg" alt="Render of the filigree snowman sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-fir-sprig" aria-label="View Fir sprig full size"><img src="images/prints/button-fir-sprig.jpg" alt="Render of the fir sprig sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Fir sprig</h3></figcaption>
+                        <div class="viewer" id="v-button-fir-sprig" popover><button type="button" popovertarget="v-button-fir-sprig" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-fir-sprig-full.jpg" alt="Render of the fir sprig sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-gear" aria-label="View Gear full size"><img src="images/prints/button-gear.jpg" alt="Render of the gear sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Gear</h3></figcaption>
+                        <div class="viewer" id="v-button-gear" popover><button type="button" popovertarget="v-button-gear" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-gear-full.jpg" alt="Render of the gear sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-heart" aria-label="View Heart full size"><img src="images/prints/button-heart.jpg" alt="Render of the heart sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Heart</h3></figcaption>
+                        <div class="viewer" id="v-button-heart" popover><button type="button" popovertarget="v-button-heart" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-heart-full.jpg" alt="Render of the heart sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-jack-o-lantern" aria-label="View Jack-o&#x27;-lantern full size"><img src="images/prints/button-jack-o-lantern.jpg" alt="Render of the jack-o&#x27;-lantern sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Jack-o&#x27;-lantern</h3></figcaption>
+                        <div class="viewer" id="v-button-jack-o-lantern" popover><button type="button" popovertarget="v-button-jack-o-lantern" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-jack-o-lantern-full.jpg" alt="Render of the jack-o&#x27;-lantern sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-rose" aria-label="View Rose full size"><img src="images/prints/button-rose.jpg" alt="Render of the rose sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Rose</h3></figcaption>
+                        <div class="viewer" id="v-button-rose" popover><button type="button" popovertarget="v-button-rose" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-rose-full.jpg" alt="Render of the rose sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-s-curve-leaf" aria-label="View S-curve leaf full size"><img src="images/prints/button-s-curve-leaf.jpg" alt="Render of the S-curve leaf sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>S-curve leaf</h3></figcaption>
+                        <div class="viewer" id="v-button-s-curve-leaf" popover><button type="button" popovertarget="v-button-s-curve-leaf" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-s-curve-leaf-full.jpg" alt="Render of the S-curve leaf sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-shield" aria-label="View Shield full size"><img src="images/prints/button-shield.jpg" alt="Render of the shield sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Shield</h3></figcaption>
+                        <div class="viewer" id="v-button-shield" popover><button type="button" popovertarget="v-button-shield" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-shield-full.jpg" alt="Render of the shield sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-snowman" aria-label="View Snowman full size"><img src="images/prints/button-snowman.jpg" alt="Render of the snowman sewing button" width="360" height="360" loading="lazy"></button>
+                        <figcaption><h3>Snowman</h3></figcaption>
+                        <div class="viewer" id="v-button-snowman" popover><button type="button" popovertarget="v-button-snowman" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-snowman-full.jpg" alt="Render of the snowman sewing button, full size" width="1000" height="1000" loading="lazy"></button></div>
+                    </figure>
+                    </div>
+                </details>
+                <div class="prints cases">
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-slide-button-box" aria-label="View Slide button box full size"><img src="images/prints/slide-button-box.jpg" alt="Render of a button box with its lid open flat and the top tray slid back" width="800" height="600" loading="lazy"></button>
+                        <figcaption><h3>Slide button box</h3><p class="what">Display case for 36 buttons in two layers. The lid opens flat and the top tray slides back.</p><p class="suggest"><span class="mat">PLA</span><button class="info" type="button" popovertarget="m-slide-button-box" aria-label="Why PLA for the slide button box">i</button></p></figcaption>
+                        <div class="viewer" id="v-slide-button-box" popover><button type="button" popovertarget="v-slide-button-box" popovertargetaction="hide" aria-label="Close"><img src="images/prints/slide-button-box-full.jpg" alt="Render of a button box with its lid open flat and the top tray slid back, full size" width="1200" height="814" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-button-case" aria-label="View Button case full size"><img src="images/prints/button-case.jpg" alt="Render of an open hinged case with rows of button pockets" width="800" height="600" loading="lazy"></button>
+                        <figcaption><h3>Button case</h3><p class="what">Folding display case for 36 buttons.</p><p class="suggest"><span class="mat">PETG</span><button class="info" type="button" popovertarget="m-button-case" aria-label="Why PETG for the button case">i</button></p></figcaption>
+                        <div class="viewer" id="v-button-case" popover><button type="button" popovertarget="v-button-case" popovertargetaction="hide" aria-label="Close"><img src="images/prints/button-case-full.jpg" alt="Render of an open hinged case with rows of button pockets, full size" width="1200" height="877" loading="lazy"></button></div>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="print-section" id="lures">
+            <div class="container">
+                <h2>Fishing lures</h2>
+                <p class="section-intro">Lure bodies with printed hook eyes.</p>
+                <div class="prints">
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-lure" aria-label="View Jerkbait full size"><img src="images/prints/lure.jpg" alt="Render of a jerkbait lure body with a diving lip and three hook eyes" width="800" height="600" loading="lazy"></button>
+                        <figcaption><h3>Jerkbait</h3><p class="what">Sinking lure body with a diving lip, printed hook eyes and a pocket for weight.</p><p class="suggest"><span class="mat">PETG</span><button class="info" type="button" popovertarget="m-lure" aria-label="Why PETG for the jerkbait">i</button></p></figcaption>
+                        <div class="viewer" id="v-lure" popover><button type="button" popovertarget="v-lure" popovertargetaction="hide" aria-label="Close"><img src="images/prints/lure-full.jpg" alt="Render of a jerkbait lure body with a diving lip and three hook eyes, full size" width="1200" height="900" loading="lazy"></button></div>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="alt print-section" id="storage">
+            <div class="container">
+                <h2>Storage</h2>
+                <p class="section-intro">Cases, wall storage and stands.</p>
+                <div class="prints">
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-wall-board" aria-label="View Wall board full size"><img src="images/prints/wall-board.jpg" alt="Render of a wall board of joined tiles with hooks and drawers" width="800" height="600" loading="lazy"></button>
+                        <figcaption><h3>Wall board</h3><p class="what">Tool board that grows tile by tile, with hooks, rails and a pull-out box.</p><p class="suggest"><span class="mat">PETG</span><button class="info" type="button" popovertarget="m-wall-board" aria-label="Why PETG for the wall board">i</button></p></figcaption>
+                        <div class="viewer" id="v-wall-board" popover><button type="button" popovertarget="v-wall-board" popovertargetaction="hide" aria-label="Close"><img src="images/prints/wall-board-full.jpg" alt="Render of a wall board of joined tiles with hooks and drawers, full size" width="1200" height="880" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-vault-case" aria-label="View Vault case full size"><img src="images/prints/vault-case.jpg" alt="Render of a closed rugged case with a front latch" width="800" height="600" loading="lazy"></button>
+                        <figcaption><h3>Vault case</h3><p class="what">Rugged lockable case. Four printed parts and M3 screws, no glue.</p><p class="suggest"><span class="mat">PETG</span><button class="info" type="button" popovertarget="m-vault-case" aria-label="Why PETG for the vault case">i</button></p></figcaption>
+                        <div class="viewer" id="v-vault-case" popover><button type="button" popovertarget="v-vault-case" popovertargetaction="hide" aria-label="Close"><img src="images/prints/vault-case-full.jpg" alt="Render of a closed rugged case with a front latch, full size" width="1100" height="850" loading="lazy"></button></div>
+                    </figure>
+                    <figure class="print">
+                        <button class="zoom" type="button" popovertarget="v-phone-stand" aria-label="View Torii phone stand full size"><img src="images/prints/phone-stand.jpg" alt="Render of a phone stand shaped like a red torii gate on stone steps" width="800" height="600" loading="lazy"></button>
+                        <figcaption><h3>Torii phone stand</h3><p class="what">Japanese Torii gate that holds a phone, with a passage for the charging cable.</p><p class="suggest"><span class="mat">PLA</span><button class="info" type="button" popovertarget="m-phone-stand" aria-label="Why PLA for the Torii phone stand">i</button></p></figcaption>
+                        <div class="viewer" id="v-phone-stand" popover><button type="button" popovertarget="v-phone-stand" popovertargetaction="hide" aria-label="Close"><img src="images/prints/phone-stand-full.jpg" alt="Render of a phone stand shaped like a red torii gate on stone steps, full size" width="640" height="640" loading="lazy"></button></div>
+                    </figure>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="tip" id="m-dragon" popover>
+        <h3>PLA for the European dragon</h3>
+        <p>Holds scales and teeth sharp.</p>
+        <p>PLA is the stiffest and sharpest in detail. For indoor use: it softens at 55&nbsp;&deg;C and breaks down in sunlight.</p>
+        <p>Temperature from the Prusament data sheet. Other brands differ.</p>
+    </div>
+    <div class="tip" id="m-unicorn" popover>
+        <h3>PLA for the rearing unicorn</h3>
+        <p>Stiff, so thin legs stay true.</p>
+        <p>PLA is the stiffest and sharpest in detail. For indoor use: it softens at 55&nbsp;&deg;C and breaks down in sunlight.</p>
+        <p>Temperature from the Prusament data sheet. Other brands differ.</p>
+    </div>
+    <div class="tip" id="m-knight" popover>
+        <h3>PLA for the longsword knight</h3>
+        <p>Stiff, so the long blade stays straight.</p>
+        <p>PLA is the stiffest and sharpest in detail. For indoor use: it softens at 55&nbsp;&deg;C and breaks down in sunlight.</p>
+        <p>Temperature from the Prusament data sheet. Other brands differ.</p>
+    </div>
+    <div class="tip" id="m-yule-father" popover>
+        <h3>PLA for the Yule Father</h3>
+        <p>Keeps fur and beard detail.</p>
+        <p>PLA is the stiffest and sharpest in detail. For indoor use: it softens at 55&nbsp;&deg;C and breaks down in sunlight.</p>
+        <p>Temperature from the Prusament data sheet. Other brands differ.</p>
+    </div>
+    <div class="tip" id="m-clamp" popover>
+        <h3>PETG for the screw clamp</h3>
+        <p>Gives under load where PLA cracks.</p>
+        <p>PETG bends before it breaks and holds to 68&nbsp;&deg;C. Fine outdoors. Less crisp on small detail.</p>
+        <p>Temperature from the Prusament data sheet. Other brands differ.</p>
+    </div>
+    <div class="tip" id="m-mallet" popover>
+        <h3>PETG for the mallet</h3>
+        <p>Takes a blow without breaking.</p>
+        <p>PETG bends before it breaks and holds to 68&nbsp;&deg;C. Fine outdoors. Less crisp on small detail.</p>
+        <p>Temperature from the Prusament data sheet. Other brands differ.</p>
+    </div>
+    <div class="tip" id="m-protractor" popover>
+        <h3>PLA for the protractor</h3>
+        <p>Stays flat and prints the sharpest markings.</p>
+        <p>PLA is the stiffest and sharpest in detail. For indoor use: it softens at 55&nbsp;&deg;C and breaks down in sunlight.</p>
+        <p>Temperature from the Prusament data sheet. Other brands differ.</p>
+    </div>
+    <div class="tip" id="m-rulers" popover>
+        <h3>PLA for the rulers</h3>
+        <p>Stays flat and prints the sharpest markings.</p>
+        <p>PLA is the stiffest and sharpest in detail. For indoor use: it softens at 55&nbsp;&deg;C and breaks down in sunlight.</p>
+        <p>Temperature from the Prusament data sheet. Other brands differ.</p>
+    </div>
+    <div class="tip" id="m-slide-button-box" popover>
+        <h3>PLA for the slide button box</h3>
+        <p>Screw hinges and a sliding tray, so little has to flex.</p>
+        <p>PLA is the stiffest and sharpest in detail. For indoor use: it softens at 55&nbsp;&deg;C and breaks down in sunlight.</p>
+        <p>Temperature from the Prusament data sheet. Other brands differ.</p>
+    </div>
+    <div class="tip" id="m-button-case" popover>
+        <h3>PETG for the button case</h3>
+        <p>The hinge arms and latch flex on every use.</p>
+        <p>PETG bends before it breaks and holds to 68&nbsp;&deg;C. Fine outdoors. Less crisp on small detail.</p>
+        <p>Temperature from the Prusament data sheet. Other brands differ.</p>
+    </div>
+    <div class="tip" id="m-lure" popover>
+        <h3>PETG for the jerkbait</h3>
+        <p>Tough and fine in sun. Printed solid so no water gets in.</p>
+        <p>PETG bends before it breaks and holds to 68&nbsp;&deg;C. Fine outdoors. Less crisp on small detail.</p>
+        <p>Temperature from the Prusament data sheet. Other brands differ.</p>
+    </div>
+    <div class="tip" id="m-wall-board" popover>
+        <h3>PETG for the wall board</h3>
+        <p>Hooks and locks flex without snapping.</p>
+        <p>PETG bends before it breaks and holds to 68&nbsp;&deg;C. Fine outdoors. Less crisp on small detail.</p>
+        <p>Temperature from the Prusament data sheet. Other brands differ.</p>
+    </div>
+    <div class="tip" id="m-vault-case" popover>
+        <h3>PETG for the vault case</h3>
+        <p>Survives drops, and the latch bends instead of breaking.</p>
+        <p>PETG bends before it breaks and holds to 68&nbsp;&deg;C. Fine outdoors. Less crisp on small detail.</p>
+        <p>Temperature from the Prusament data sheet. Other brands differ.</p>
+    </div>
+    <div class="tip" id="m-phone-stand" popover>
+        <h3>PLA for the Torii phone stand</h3>
+        <p>Crisp detail for a desk. Keep it out of a hot car.</p>
+        <p>PLA is the stiffest and sharpest in detail. For indoor use: it softens at 55&nbsp;&deg;C and breaks down in sunlight.</p>
+        <p>Temperature from the Prusament data sheet. Other brands differ.</p>
+    </div>
+    <div class="tip" id="info-pla" popover>
+        <h3>PLA</h3>
+        <p>PLA is the stiffest and sharpest in detail. For indoor use: it softens at 55&nbsp;&deg;C and breaks down in sunlight.</p>
+        <p>Temperature from the Prusament data sheet. Other brands differ.</p>
+    </div>
+    <div class="tip" id="info-buttons" popover>
+        <h3>PLA or PETG</h3>
+        <p><strong>PLA:</strong> sharpest detail, best for filigree. For clothes washed cool and air dried.</p>
+        <p><strong>PETG:</strong> for a warm wash or a dryer. Holds to 68&nbsp;&deg;C and bends instead of snapping.</p>
+        <p>Temperature from the Prusament data sheet. Other brands differ.</p>
+    </div>
+
+    <footer>
+        <div class="container">
+            <span>&copy; 2026 N. W. Heard. All rights reserved.</span>
+            <a href="index.html">Home</a>
+            <a href="privacy.html">Privacy Policy</a>
+        </div>
+    </footer>
+</body>
+</html>

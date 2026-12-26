@@ -1,0 +1,47 @@
+/* 3D prints page (3d-prints.html). Loaded after styles.css, whose variables it uses.
+   Bump ASSET_V in _tools/prints_page.py after changing this file, then re-run it. */
+
+.prints { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.prints.tall { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.print { margin: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.print .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.print .zoom:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.print .zoom img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.prints.tall .zoom img { aspect-ratio: 4 / 5; }
+.print figcaption { padding: 14px 16px 16px; }
+.print h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.print p { margin: 0; color: var(--text-soft); font-size: 0.9rem; }
+.print .suggest { margin-top: 10px; }
+.mat { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); padding: 1px 8px; border-radius: 999px; }
+.info { display: inline-block; width: 1.25rem; height: 1.25rem; margin: 0 2px 0 4px; padding: 0; font: italic 700 0.78rem/1 Georgia, serif; color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 50%; cursor: pointer; vertical-align: middle; }
+.info:hover, .info:focus-visible { color: var(--accent-contrast); background: var(--accent); }
+.prints.small { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.prints.small.tall { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+.prints.small .zoom img { aspect-ratio: 1; }
+.prints.small.tall .zoom img { aspect-ratio: 4 / 5; }
+.prints.small figcaption { padding: 8px 10px 10px; }
+.prints.small h3 { margin: 0; font-size: 0.85rem; font-weight: 600; }
+details.more { margin-top: 18px; }
+details.more summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 6px 0; }
+details.more[open] summary { margin-bottom: 12px; }
+.print-section { padding: 44px 0; }
+.print-section h2 { margin: 0 0 4px; }
+.print-section .section-intro { margin: 0 0 22px; color: var(--text-soft); }
+.email { color: var(--text); font-weight: 600; user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; }
+.email-chip { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 6px 6px 6px 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); }
+.copy { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; color: var(--text-soft); background: none; border: 0; border-radius: 8px; cursor: pointer; }
+.copy:hover, .copy:focus-visible { color: var(--accent); background: var(--bg-soft); }
+.copy svg { width: 20px; height: 20px; }
+.copy .i-done, .copy.copied .i-copy { display: none; }
+.copy.copied .i-done { display: block; color: var(--accent); }
+.copy-status { position: absolute; top: 100%; right: 0; margin-top: 4px; font-size: 0.8rem; color: var(--accent); }
+.viewer { padding: 0; border: 0; background: none; max-width: 96vw; max-height: 96vh; overflow: visible; }
+.viewer::backdrop { background: rgba(0, 0, 0, 0.82); }
+.viewer button { display: block; padding: 0; border: 0; background: none; cursor: zoom-out; }
+.viewer img { display: block; width: auto; height: auto; max-width: 96vw; max-height: 94vh; border-radius: var(--radius); }
+.tip { max-width: 340px; padding: 18px 20px; color: var(--text); background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.tip::backdrop { background: rgba(0, 0, 0, 0.35); }
+.tip h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.tip p { margin: 0 0 8px; font-size: 0.92rem; color: var(--text-soft); }
+.tip p:last-child { margin: 0; font-size: 0.8rem; }
+.prints.cases { margin-top: 22px; }
